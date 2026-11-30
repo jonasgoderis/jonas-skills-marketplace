@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  /* The fonts come from src/styles/theme.css. */
+  --font-serif: var(--font-heading);
+  --font-sans: var(--font-body);
+
+  /* Brand tints that the shadcn tokens do not cover. They are set in src/styles/theme.css. */
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-cool: var(--brand-cool);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html, body, #root { height: 100%; }
+  body { @apply bg-background text-foreground antialiased font-sans; }
+  /* The heading font is for h1, h2 and display text only (key message, quotes, key figures, bridge, chapter cards). */
+  h1, h2 { @apply font-serif; }
+}
+
+/* The diagram viewer (React Flow): it uses the theme instead of its own colours. */
+.react-flow { --xy-background-color: var(--background); --xy-node-border-radius: 0; }
+.react-flow__node { cursor: default; }
+.react-flow__handle { opacity: 0; pointer-events: none; }
+.react-flow__controls-button { background: var(--card); color: var(--foreground); border-color: var(--border); width: 32px; height: 32px; }
+.react-flow__controls-button svg { fill: currentColor; }
+
+/* The diagram viewer: what a component and a line look like while a step plays. */
+.fx-node { transition: opacity 300ms ease, box-shadow 300ms ease, transform 300ms ease; }
+/* A part that takes no part in the current step stays readable, so the reader keeps the context. */
+.fx-dim { opacity: 0.4; }
+.fx-active { box-shadow: 0 0 0 3px var(--status-running), 0 0 18px 2px color-mix(in oklab, var(--status-running) 55%, transparent); }
+.fx-icon-active img { filter: drop-shadow(0 0 8px var(--status-running)); transform: scale(1.08); }
+.fx-edge { transition: opacity 300ms ease; }
+
+/* The list of chapters in the side panel. When it scrolls, its top or bottom edge fades out. */
+/* The two lengths are set by the side panel: zero at an edge with nothing beyond it. */
+.sidebar-list {
+  --fade-top: 0px;
+  --fade-bottom: 0px;
+  scrollbar-width: thin;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+}
+
+/* ===== Hero story (cover). Start of the block. =====
+   The moving scene of `src/components/hero/HeroStory.tsx`. The scene contract is written at the top of `src/components/hero/Scene.tsx`.
+   The stage around the scene has the step in `data-step` (0, 1, 2 …) and the acting part in `data-acts`.
+   Only the acting part shows the accent colour. Every rule moves a part with transform and opacity only. */
+.hs-scene * { transform-box: fill-box; transform-origin: center; }
+
+/* Each part is off. The stage switches on the part that acts. */
+.hs-stage { --hs-person: 0; --hs-system: 0; --hs-document: 0; --hs-flow: 0; }
+.hs-stage[data-acts="person"] { --hs-person: 1; }
+.hs-stage[data-acts="system"] { --hs-system: 1; }
+.hs-stage[data-acts="document"] { --hs-document: 1; }
+.hs-stage[data-acts="flow"] { --hs-flow: 1; }
+
+/* A part, and the name under it, read its own switch into --hs-on. */
+.hs-stage :is([data-part="person"], [data-label="person"]) { --hs-on: var(--hs-person); }
+.hs-stage :is([data-part="system"], [data-label="system"]) { --hs-on: var(--hs-system); }
+.hs-stage :is([data-part="document"], [data-label="document"]) { --hs-on: var(--hs-document); }
+.hs-stage [data-part="flow"] { --hs-on: var(--hs-flow); }
+
+/* The accent and the quiet field fade in while their part acts. The name of the acting part is fully dark. */
+.hs-scene :is([data-accent], [data-halo]) { opacity: var(--hs-on, 0); transition: opacity 600ms ease; }
+.hs-stage [data-label] { opacity: calc(0.6 + 0.4 * var(--hs-on, 0)); transition: opacity 600ms ease; }
+
+/* The part that starts to act makes a short, soft pulse. The flow moves its dots instead. */
+:is(.hs-stage[data-acts="person"] [data-part="person"], .hs-stage[data-acts="system"] [data-part="system"], .hs-stage[data-acts="document"] [data-part="document"]) {
+  animation: hs-pulse 900ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+:is(.hs-stage[data-acts="person"] [data-part="person"], .hs-stage[data-acts="system"] [data-part="system"], .hs-stage[data-acts="document"] [data-part="document"]) [data-halo] {
+  animation: hs-halo 900ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+/* The lines of text grow from the left, one after the other. Each line sets its own start in --hs-delay. */
+.hs-scene [data-grow] { transform-origin: left center; }
+:is(.hs-stage[data-acts="person"] [data-part="person"], .hs-stage[data-acts="system"] [data-part="system"], .hs-stage[data-acts="document"] [data-part="document"]) [data-grow] {
+  animation: hs-grow 700ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--hs-delay, 0ms) both;
+}
+
+/* The dots of the flow travel while the flow acts. Each dot sets its own start in --hs-delay. */
+.hs-scene [data-travel] { opacity: 0; }
+.hs-stage[data-acts="flow"] [data-part="flow"] [data-travel] { animation: hs-travel 1800ms cubic-bezier(0.45, 0, 0.55, 1) var(--hs-delay, 0ms) infinite both; }
+
+/* A scene for one project may add rules keyed on `data-step` here. The generic scene needs none. */
+
+/* The caption fades in with every step. The progress bar of the active marker sets the pace of the loop. */
+.hs-caption { animation: hs-rise 500ms ease-out both; }
+.hs-progress { animation: hs-progress var(--hs-step-ms, 4600ms) linear both; }
+
+/* A pointer over the block, or the keyboard focus in it, pauses the loop. */
+/* Only the pace stops. The short movement of the step plays to its end, so the scene and the caption are always complete. */
+/* A step that the reader picks with a marker is then shown in full, and it stays until the pointer or the focus leaves. */
+.hs:hover .hs-progress, .hs:has(:focus-visible) .hs-progress { animation-play-state: paused; }
+.hs-paused { opacity: 0; transition: opacity 300ms ease; }
+.hs:hover .hs-paused, .hs:has(:focus-visible) .hs-paused { opacity: 1; }
+
+@keyframes hs-pulse { 0% { transform: scale(0.94); } 45% { transform: scale(1.04); } 100% { transform: none; } }
+@keyframes hs-halo { from { transform: scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hs-grow { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes hs-travel {
+  0% { transform: none; opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(var(--hs-travel, 0px)); opacity: 0; }
+}
+@keyframes hs-rise { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hs-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* The component shows a still form with reduced motion. This rule is a second safety net. */
+@media (prefers-reduced-motion: reduce) {
+  .hs *, .hs-scene * { animation: none !important; transition: none !important; }
+}
+/* ===== Hero story (cover). End of the block. ===== */
+
+/* A link to a sub-part of a section lands just under the top bar, at the same height as a link to a section (scroll-mt-24). */
+[data-subpart], [data-prose] > h3 { scroll-margin-top: 6rem; }
+
+/* The list "On this page" scrolls inside itself when it is longer than the window. */
+.page-list { scrollbar-width: thin; scrollbar-gutter: auto; }

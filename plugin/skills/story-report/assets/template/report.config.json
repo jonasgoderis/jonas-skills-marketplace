@@ -1,0 +1,20 @@
+{
+  "project": {
+    "language": "British English",
+    "bannedWords": ["MVP", "version one"],
+    "countryConventions": "[Countries whose conventions the examples follow: dates, money, units]",
+    "audience": ["[Role of a reader]"],
+    "sourcesOfTruth": {
+      "documentation": "[Where the detail lives, for example a Confluence space, or none]",
+      "diagrams": "[Where the drawings live, for example the folder diagrams/]",
+      "notes": "[Where working notes live, for example a vault, or none. Notes are never named as a source.]"
+    }
+  },
+  "comments": {
+    "reviewer": "Reviewer"
+  },
+  "diagrams": {
+    "folder": "diagrams",
+    "sources": []
+  }
+}

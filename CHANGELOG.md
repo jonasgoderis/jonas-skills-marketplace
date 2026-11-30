@@ -1,6 +1,15 @@
 # Changelog
 
 
+## [1.20.0] - 2026-11-30
+
+### Added
+
+- `story-report`, a skill that builds a story-based report web application for a project, such as a think-phase report or a presales proposal. It covers the whole workflow: project settings, an information architecture the user confirms first, one subagent per chapter, a layout review with real screenshots after every change, an in-page comment loop with a source check, and a final language review.
+- A starter template for `story-report`, with no client content. Chapter text is block data. The running example (the thread) is optional. Colours and fonts live in one theme file. The cover animation takes 3 to 6 steps. In comment mode, the reviewer can comment on the text of diagram panels and definition boxes too.
+- Scripts for `story-report`: `new-report.mjs` copies the template, `layout-shots.mjs` takes screenshots at four viewports with the working view on and off, and `check-language.mjs` finds banned words, personal-notes sources and choppy paragraphs.
+- Eight trigger eval cases for `story-report`, with near misses against slide decks, Word documents, draw.io edits and single HTML pages.
+
 ## [1.19.0] - 2026-11-18
 
 ### Changed

@@ -1,0 +1,76 @@
+/*
+ * The styles of the commenting tools. This file is loaded in development only, together with the tools.
+ * The class "cm-on" is on the <html> element while the reader picks an element to write about.
+ */
+
+/* The mouse shows that a click writes a note and does not follow a link. */
+html.cm-on [data-comment-page],
+html.cm-on [data-comment-page] a,
+html.cm-on [data-comment-page] button {
+  cursor: cell;
+}
+
+/* The buttons of a diagram keep working while picking, so they keep the normal mouse. */
+html.cm-on [data-comment-page] [data-comment-diagram] button {
+  cursor: pointer;
+}
+
+/* Frames and line labels of a diagram let the mouse through in normal use. While picking, they must be reachable. */
+html.cm-on [data-comment-node],
+html.cm-on [data-comment-edge] {
+  pointer-events: auto !important;
+}
+
+/* A line of a diagram is thin. This wide invisible line makes it easy to point at. */
+html.cm-on .cm-edge-hit {
+  pointer-events: stroke !important;
+}
+
+/* While picking, the lines lie above the frames of a diagram. Otherwise a frame would catch every click on a line inside it. */
+html.cm-on .react-flow__edges > svg {
+  z-index: 1 !important;
+}
+
+/* While the list of comments is open, an information box stands to the left of the list, so the list does not cover it. */
+@media (min-width: 640px) {
+  html.cm-panel [data-comment-overlay] {
+    right: 27rem;
+  }
+}
+
+/* While an information box is open, the sign "Comment mode is on" stands to the left of the box, so it does not cover the close button. */
+@media (min-width: 640px) {
+  html:has([data-comment-overlay]:not([data-state="closed"])) .cm-mode-sign {
+    right: calc(min(32rem, 100vw) + 1rem);
+  }
+  html.cm-panel:has([data-comment-overlay]:not([data-state="closed"])) .cm-mode-sign {
+    right: calc(min(32rem, 100vw) + 28rem);
+  }
+}
+
+/* The ring around a marker of a note that Claude is working on. */
+@keyframes cm-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brand-strong) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+.cm-claimed {
+  animation: cm-pulse 1.6s ease-out infinite;
+}
+
+/* The short highlight of an element after a jump from the list. */
+@keyframes cm-flash {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.cm-flash {
+  animation: cm-flash 2s ease-out forwards;
+}
