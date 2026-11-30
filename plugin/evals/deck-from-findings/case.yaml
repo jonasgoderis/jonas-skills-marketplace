@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: deck-from-findings
+tags: [trigger, story-report]
+description: >
+  Near miss: the same findings, but the user wants a slide deck.
+context:
+  scaffold_script: scaffold.sh

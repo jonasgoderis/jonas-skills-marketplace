@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: drawio-add-cache
+tags: [trigger, story-report]
+description: >
+  Near miss: a draw.io edit in a project that will get a report. drawio-conventions should fire, not story-report.
+context:
+  scaffold_script: scaffold.sh

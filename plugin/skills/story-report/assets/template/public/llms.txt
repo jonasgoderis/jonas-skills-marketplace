@@ -1,0 +1,16 @@
+# [Product name] – [Report kind]
+
+This page is the [report kind] that [team] made for [client].
+[One sentence on what the product is.]
+
+The report tells one story in [n] chapters, grouped in [n] parts:
+
+- [Part]: [chapters]
+
+[Chapters with pages below them, and what those pages show.]
+
+The page "Definitions" explains the words that come back often, in two groups: business words and technical words.
+
+Every chapter answers one question, gives one key message, and ends with a sentence that leads to the next chapter.
+
+Status: [what is final and what is still a draft]

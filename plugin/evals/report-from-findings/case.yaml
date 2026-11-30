@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: report-from-findings
+tags: [trigger, story-report]
+description: >
+  The discovery is done and the user wants a client report told chapter by chapter. Neither the skill nor a web app is named.
+context:
+  scaffold_script: scaffold.sh

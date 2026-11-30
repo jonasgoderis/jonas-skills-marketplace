@@ -56,6 +56,14 @@ fixed-point-on-request      drawio-repo
 icon-labels-above-lines     drawio-repo
 gateway-fan-out-notes       drawio-repo
 azure-group-long-labels     drawio-repo
+report-from-findings        report-project
+presales-story-app          report-project
+fix-open-comments           report-project   existing-report
+add-cost-chapter            report-project   existing-report
+deck-from-findings          report-project
+word-doc-findings           report-project
+drawio-add-cache            report-project
+one-page-pain-points        report-project
 '
 
 CHECK=0

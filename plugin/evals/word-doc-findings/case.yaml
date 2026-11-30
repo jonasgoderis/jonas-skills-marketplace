@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: word-doc-findings
+tags: [trigger, story-report]
+description: >
+  Near miss: a written findings report, but as a Word document to email.
+context:
+  scaffold_script: scaffold.sh

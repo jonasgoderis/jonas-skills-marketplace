@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: add-cost-chapter
+tags: [trigger, story-report]
+description: >
+  An existing report. Add a chapter between two existing ones. The word story-report is not used.
+context:
+  scaffold_script: scaffold.sh

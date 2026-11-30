@@ -1,0 +1,92 @@
+/*
+ * The theme of the report: every colour and both fonts live in this file, and nowhere else.
+ *
+ * These are neutral starter values. The brand step of the story-report skill replaces them with the brand of the project.
+ * Keep the token names: the components use them (for example `text-brand-strong`, `bg-secondary`).
+ * After "npx shadcn add", remove any :root or .dark colour block that the command wrote into src/index.css.
+ *
+ * Rules that hold for every brand:
+ * - The accent colour (`--primary`) marks what matters. It is not a background for large areas.
+ * - `--brand-strong` is the accent for text and thin lines. It needs a contrast of at least 4.5:1 on `--background` and `--card`.
+ * - `--font-heading` is used for h1, h2 and display text only (key message, quotes, key figures, bridge, chapter cards).
+ *   `--font-body` is used for everything else, including h3 and smaller headings, labels and tables.
+ */
+:root {
+    --font-heading: Georgia, "Source Serif 4 Variable", serif;
+    --font-body: "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+    --background: #f7f7f4;
+    --foreground: #1f2328;
+    --card: #ffffff;
+    --card-foreground: #1f2328;
+    --popover: #ffffff;
+    --popover-foreground: #1f2328;
+    --primary: #3b5bdb;
+    --primary-foreground: #ffffff;
+    --secondary: #ecebe4;
+    --secondary-foreground: #1f2328;
+    --muted: #ecebe4;
+    --muted-foreground: #5c6066;
+    --accent: #dfe5fb;
+    --accent-foreground: #1f2328;
+    --destructive: #b42318;
+    --border: #d9d8d0;
+    --input: #d9d8d0;
+    --ring: #2b4bc0;
+    --radius: 0.625rem;
+    --sidebar: #ecebe4;
+    --sidebar-foreground: #1f2328;
+    --sidebar-primary: #3b5bdb;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #dfe5fb;
+    --sidebar-accent-foreground: #1f2328;
+    --sidebar-border: #d9d8d0;
+    --sidebar-ring: #2b4bc0;
+
+    /* Brand tints that the shadcn tokens do not cover. */
+    --brand-strong: #2b4bc0;
+    --brand-soft: #8ea2ee;
+    --brand-deep: #2a3550;
+    --brand-cool: #a9c7c9;
+
+    /* The cover: the large circle behind the cover animation. A brand may set an image here, for example url("../assets/brand/cover.jpg"). */
+    --cover-arc: radial-gradient(circle at 30% 30%, #8ea2ee, #3b5bdb 55%, #2a3550);
+
+    /* Diagrams: the state of a step, the lines, and decisions by a person. */
+    --status-done: #2f7f84;
+    --status-running: #3b5bdb;
+    --status-waiting: #5b7fd1;
+    --edge: #7d8087;
+    --human: #9333ea;
+    --item-4: #b8532a;
+}
+
+/* Dark theme: the shadcn/ui neutral dark preset. The report is read in the light theme; the dark values keep the shadcn components usable. */
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}

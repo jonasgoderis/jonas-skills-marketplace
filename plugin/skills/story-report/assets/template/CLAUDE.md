@@ -1,0 +1,54 @@
+# Report: rules for Claude
+
+A web application that tells the story of [project] to [client]. See `README.md`.
+It was made with the `story-report` skill. Load that skill for any work on the story, the content, the layout or the comments.
+
+## Project settings
+
+The settings live in `report.config.json`: the language variant, the banned words, the country conventions of the examples,
+the audience, and the source of truth per artifact. Read that file before writing or changing any text.
+
+## Content rules
+
+- The story is defined in `src/content/story.ts`: parts, chapters, pages below a chapter, sections and sources.
+  Change the structure there, not in the pages.
+- The text of a chapter is in `src/content/chapters/<chapter id>.ts`, as blocks. Text never goes inside a component.
+- The facts about the report as a whole (client, title, the real case) are in `src/content/report.ts`.
+- Write plain sentences, one idea per sentence, in the language variant of the project.
+- Never use a banned word from `report.config.json` in the report.
+- Every choice in the report has a clear "why".
+- Data that is still missing gets a visible placeholder: `{{missing: what}}`. Generated data is labelled as generated (`generated: true`).
+- A source is a documentation page, an interview (named by role, never by person), a draw.io file or another project file.
+  Personal notes are never named as a source: not on a page, not in a data file and not in a code comment.
+- The documentation holds the detail. The report holds the summary and the decision. The documentation never links to the report.
+- External apps, such as a clickable prototype, are linked, not embedded.
+
+## Technique
+
+- React, Vite, Tailwind 4 and shadcn/ui. Add a component with `npx shadcn@latest add <name>`.
+- After a `shadcn add`, remove any `:root` or `.dark` colour block from `src/index.css`. All colours and fonts belong in `src/styles/theme.css`.
+- The heading font is for h1, h2 and display text only (the key message, quotes, key figures, the bridge, the chapter cards). The body font is for everything else. The accent colour is an accent, not a background.
+- Section content uses the shared blocks (`src/components/content/`). A layout fix goes into the shared block, so every chapter gets it.
+- The build is a static zip of `dist/`: hash routing, relative paths, no CDN, no cookies, no service worker,
+  and browser storage only inside try/catch with a fallback.
+- `npm run build` also runs `scripts/check-dist.mjs`. It fails when comment code or comment data reaches `dist/`.
+
+## Way of working
+
+- One subagent writes one chapter.
+- After every content change, a separate subagent reviews the layout with real screenshots. This step is never skipped.
+- Never change a draw.io drawing of the user without asking. Change only the texts in `src/content/flows/descriptions.ts`, or ask.
+
+## Comment loop
+
+The reviewer leaves comments in the page (`npm run dev`, then the key `C`). Each comment is one JSON file in `comments/open/`.
+When the reviewer asks to fix the comments, follow the comment loop of the `story-report` skill (`references/comment-loop.md`).
+The rules that always hold:
+
+- Run every `npm run comments` command in the reviewer's own folder. The development server there writes the comment files.
+- A comment with replies was answered or reopened. The last reply of the reviewer is the instruction.
+- Fix only what the comment asks. Ask with `npm run comments -- ask <id> --note "..."` when a comment is unclear or asks for content without a source.
+- Two subagents never edit the same file.
+- Only the reviewer confirms a comment. Never create or delete a comment. Never write to `comments/archive/`.
+- If you stop before a fix is done, run `npm run comments -- release <id>`.
+- Every resolve note ends with a line "Source check: nothing to change" or "Source check: changed <page, drawing or note>, <what>".

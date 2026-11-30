@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: one-page-pain-points
+tags: [trigger, story-report]
+description: >
+  Near miss: a single static HTML page from the findings, not a story report.
+context:
+  scaffold_script: scaffold.sh

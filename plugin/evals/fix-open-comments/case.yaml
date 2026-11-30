@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fix-open-comments
+tags: [trigger, story-report]
+description: >
+  An existing report with an open review comment. The user uses the short phrase from the comment loop.
+context:
+  scaffold_script: scaffold.sh
