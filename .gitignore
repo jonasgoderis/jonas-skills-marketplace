@@ -4,3 +4,6 @@ __pycache__/
 todo/
 # Timestamped eval run output
 plugin/evals/results/
+
+# macOS Finder metadata
+.DS_Store
