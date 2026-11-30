@@ -9,6 +9,7 @@ should not) or `behaviour` (once it fires, does it do the job right).
 | `release-version` | 8 | 4 |
 | `evaluate-session` | 8 | 4 |
 | `drawio-conventions` | 7 | 6 |
+| `story-report` | 8 | 0 |
 
 ```sh
 scripts/eval.sh                     # everything
@@ -257,3 +258,33 @@ but its `bin` entry is skipped, because the sandbox permits executing the
 symlink while blocking a read of its Cellar target. A wrapper at
 `~/.local/bin/git` that execs `/opt/homebrew/bin/git` fixes it. None of this
 applies on Linux, where `/usr/bin/git` is a real binary.
+
+## story-report
+
+The cases share one fixture: a project folder after a discovery phase
+(`fixtures/report-project.sh`), with interview summaries named by role, a
+documentation export and a draw.io drawing. The snippet
+`snippets/existing-report.sh` adds a report with one open review comment. All
+names are invented.
+
+The trigger positives cover a report from findings that never names the skill
+(`report-from-findings`), a presales story as a web app (`presales-story-app`),
+the comment-loop phrase (`fix-open-comments`) and a new chapter in an existing
+report (`add-cost-chapter`). The near misses use the same findings for a slide
+deck (`deck-from-findings`), a Word document (`word-doc-findings`), a draw.io
+edit that belongs to `drawio-conventions` (`drawio-add-cache`) and a single
+static HTML page (`one-page-pain-points`).
+
+There are no behavioural cases yet. The first behaviour round ran in the
+skill-creator loop instead, outside this suite; its results are in
+`docs/plans/2026-11-30-story-report-skill.md`.
+
+First run, the models pinned in `scripts/eval.sh`, recorded 2026-11-30:
+
+| Selection | Result | Cost |
+| --- | --- | --- |
+| `story-report`, 1 run | 8/8 at 1.00 | $1.67, ~2 min |
+
+Two positives (`add-cost-chapter`, `fix-open-comments`) and one near miss
+(`word-doc-findings`) end on the eight-turn cap. That is expected: the grader
+only asks whether the skill was called.
