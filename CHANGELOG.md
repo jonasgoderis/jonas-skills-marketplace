@@ -1,6 +1,12 @@
 # Changelog
 
 
+## [1.20.2] - 2026-12-01
+
+### Fixed
+
+- story-report: the reviewer can comment on working notes and on the source line of a section. A comment on a source line points to `src/content/story.ts`, where the sources live.
+
 ## [1.20.1] - 2026-12-01
 
 ### Changed
