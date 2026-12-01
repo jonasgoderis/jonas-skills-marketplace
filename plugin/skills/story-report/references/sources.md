@@ -17,6 +17,18 @@ Every section lists where its material comes from. The working view shows the so
 
 Name interviewed people by role, never by name. An interview is a source of what a role experiences. A name in the report is personal data that the client does not need.
 
+## The report is the only deliverable
+
+The client sees the report and nothing else. So the text the client reads never refers to anything outside the report:
+
+- No phrases about sources, such as "according to the source", "the documentation says", "as documented in Confluence" or "the interviews show". State the fact itself. "Intake takes three weeks" is the sentence, not "According to the interviews, intake takes three weeks."
+- No names of the places where the material lives: no Confluence or wiki pages, no notes or vault, no draw.io files, no interview transcripts, no folders, no tickets.
+- No links to anything outside the report.
+
+The sources belong in the `sources` field of a section, which only the working view shows. The team checks the claims there. A `working-note` block may also name them, because it shows in the working view only.
+
+The only exceptions are the entries of `project.allowedReferences` in `report.config.json`, for example a clickable prototype. Add an entry only when the user names it. Never add one on your own.
+
 ## Detail and summary
 
 - **The documentation holds the detail. The report holds the summary and the decision.** Do not copy a documentation page into the report. Summarise it, give the decision and its reason, and name the page as the source.

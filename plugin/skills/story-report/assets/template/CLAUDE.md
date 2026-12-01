@@ -16,12 +16,17 @@ the audience, and the source of truth per artifact. Read that file before writin
 - The facts about the report as a whole (client, title, the real case) are in `src/content/report.ts`.
 - Write plain sentences, one idea per sentence, in the language variant of the project.
 - Never use a banned word from `report.config.json` in the report.
-- Every choice in the report has a clear "why".
+- Every choice in the report has a clear reason, inside the sentence that makes the choice. Do not open sentences or headings with "Why", unless the text answers a real question of the reader.
+- The client reads the report. Never write "because the client asks" or "as the client wants": a request is not a reason. Give the real reason.
 - Data that is still missing gets a visible placeholder: `{{missing: what}}`. Generated data is labelled as generated (`generated: true`).
 - A source is a documentation page, an interview (named by role, never by person), a draw.io file or another project file.
   Personal notes are never named as a source: not on a page, not in a data file and not in a code comment.
 - The documentation holds the detail. The report holds the summary and the decision. The documentation never links to the report.
-- External apps, such as a clickable prototype, are linked, not embedded.
+- The report is the only deliverable the client sees. The text the client reads never refers to anything outside the report:
+  no "according to the source", no Confluence or wiki pages, no notes, no drawings, no interviews, no outside links.
+  The sources belong in the `sources` field and in `working-note` blocks, which only the working view shows.
+  The only exceptions are listed in `project.allowedReferences` in `report.config.json`, and only the user adds to that list.
+- External apps, such as a clickable prototype, are linked, not embedded, once the user allows the reference.
 
 ## Technique
 

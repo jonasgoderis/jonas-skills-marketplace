@@ -8,7 +8,7 @@ You do the last language review of a story report. The content and the comments 
 node <skill>/scripts/check-language.mjs
 ```
 
-It lists banned words, personal-notes sources, missing data, paragraphs of many short sentences, and bold that looks decorative. Fix every banned word and every personal-notes source. Treat the rest as pointers: read each place and decide.
+It lists banned words, personal-notes sources, missing data, paragraphs of many short sentences, bold that looks decorative, sentences that open with "Why", requests of the client given as a reason, and references to anything outside the report. Fix every banned word and every personal-notes source. Treat the rest as pointers: read each place and decide.
 
 ## Then read every chapter
 
@@ -21,6 +21,24 @@ A paragraph of many short sentences reads like a bullet list. Rewrite it into co
 Before: "The team reads every order. This takes three weeks. Errors are found late. The price is then already set."
 
 After: "The team reads every order by hand, and this takes three weeks. So errors are often found only after the price is set."
+
+### Give reasons, not "Why" sentences, and talk to the client
+
+The reason for a choice belongs in the sentence that makes the choice. A sentence or a heading that opens with "Why" reads like a form. Keep it only where the text answers a real question of the reader.
+
+The client reads the report, so the report never names the client as the reason ("because the client asks", "as the client wants", "at the client's request"). Replace such a phrase with the real reason. If the sources give no reason, report it to the lead instead of inventing one.
+
+Before: "Why Azure? Because the client asks for it."
+
+After: "The platform runs on Azure, where the other systems of the company already run."
+
+### Remove references to anything outside the report
+
+The client sees the report and nothing else. Remove every reference in the client-facing text to a source or to another place: "according to the source", "the documentation says", "see the Confluence page", "the interviews show", notes, drawings, folders, tickets and outside links. State the fact itself. The sources stay in the `sources` field and in `working-note` blocks. Keep only what `project.allowedReferences` in `report.config.json` lists.
+
+Before: "According to the interviews, the team reads every order by hand (see the Confluence page Intake)."
+
+After: "The team reads every order by hand."
 
 ### Bold only the key messages
 

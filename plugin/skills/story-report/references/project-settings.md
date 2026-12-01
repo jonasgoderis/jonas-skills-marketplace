@@ -11,6 +11,7 @@ Every project has its own settings. The skill never assumes them. Take each sett
     "bannedWords": ["MVP", "version one"],
     "countryConventions": "Belgium and the Netherlands: dates as 30 November 2026, euro amounts as €1,200",
     "audience": ["Business sponsor", "IT architect"],
+    "allowedReferences": ["the clickable prototype"],
     "sourcesOfTruth": {
       "documentation": "Confluence space PRJ",
       "diagrams": "the folder Architecture/",
@@ -28,6 +29,7 @@ Every project has its own settings. The skill never assumes them. Take each sett
 | `bannedWords` | Words that never appear in the report. `check-language.mjs` fails on them. | Some words carry a meaning the client should not hear, for example "MVP" suggests a lesser product. |
 | `countryConventions` | Dates, money, units and names in examples. | An example with the wrong currency or date format looks careless. |
 | `audience` | Who reads the report. The chapters name their own audience as well. | It decides how much technical detail a chapter can carry. |
+| `allowedReferences` | The things outside the report that the client-facing text may name or link to, for example a clickable prototype. Empty by default. Add an entry only when the user names it. | The report is the only deliverable the client sees. Any other reference is left out, unless the user allows it. `check-language.mjs` skips the words and addresses listed here. |
 | `sourcesOfTruth` | Per artifact, the place that holds the truth. | The comment loop syncs a changed fact to these places. A project may keep its decision log in notes and its architecture in drawings. |
 | `comments.reviewer` | The author name of a comment written in the page. | Keep a role or a first name. It is stored in every comment file. |
 | `diagrams` | The draw.io files and tabs that `npm run sync:flows` reads. See `diagrams.md`. | |

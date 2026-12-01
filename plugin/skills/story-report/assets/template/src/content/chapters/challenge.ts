@@ -20,7 +20,7 @@ export const challenge: ChapterText = {
         { block: "quote", quote: "[A short quote that shows the problem in the words of the client.]", role: "[Role], user interview" },
         {
           block: "table",
-          columns: ["Option", "What it means", "Why it matters"],
+          columns: ["Option", "What it means", "The reason"],
           rows: [
             ["[First]", "[Explanation]", "[Reason]"],
             ["[Second]", "[Explanation]", "{{missing: the figure the client still has to send}}"],

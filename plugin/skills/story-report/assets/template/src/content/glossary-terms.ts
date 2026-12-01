@@ -29,7 +29,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     term: "[Business term]",
     also: ["[plural or short form]"],
     group: "business",
-    definition: "[What the thing is, in one plain sentence. Then why it matters to the client.]",
+    definition: "[What the thing is, in one plain sentence. Then what it means for this project.]",
     source: { where: "interview", name: "[Role of the interviewed person]" },
   },
 
