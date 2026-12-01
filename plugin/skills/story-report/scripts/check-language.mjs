@@ -17,6 +17,8 @@
  *   working view: the `sources` field and `working-note` blocks are skipped. So are the entries of "project.allowedReferences".
  *
  * It only points at places. The language reviewer decides and rewrites.
+ * - traces of how the team decided ("this was decided on", "as agreed"). They record an internal choice that the client did not see.
+ *
  * Exit code 1 when a banned word, a personal-notes source or an outside reference is found, because those must never reach the client.
  */
 import fs from "node:fs"
@@ -76,7 +78,16 @@ const sentencesOf = (text) =>
     .filter(Boolean)
 const words = (text) => text.split(/\s+/).filter(Boolean).length
 
-const findings = { banned: [], missing: [], choppy: [], bold: [], notes: [], why: [], request: [], reference: [] }
+const findings = { banned: [], missing: [], choppy: [], bold: [], notes: [], why: [], request: [], reference: [], decided: [] }
+
+// Lines that tell how or when the team came to a decision, instead of the decision and its reason.
+const decidedTrace = [
+  /\b(this|it|that|which)\s+(was|has been|had been|were)\s+(already\s+)?(decided|agreed|chosen|settled|confirmed|approved)\b/i,
+  /\b(decided|agreed)\s+(on|in|at|during)\b/i,
+  /\bas\s+(decided|agreed|discussed)\b/i,
+  /\b(decision|choice)\s+(was|has been)\s+(made|taken|confirmed)\b/i,
+  /\bwe\s+(already\s+)?(decided|agreed)\b/i,
+]
 
 // Words and phrases that point the reader to something outside the report.
 const outside = [
@@ -164,6 +175,13 @@ for (const file of filesUnder(contentDir)) {
           }
         }
       }
+      for (const pattern of decidedTrace) {
+        const hit = text.match(pattern)
+        if (hit && !working.some(([a, b]) => index > a && index < b)) {
+          findings.decided.push(`${where}  "${hit[0]}" in: ${text.slice(0, 90)}`)
+          break
+        }
+      }
       for (const pattern of requestAsReason) {
         const hit = text.match(pattern)
         if (hit) findings.request.push(`${where}  "${hit[0]}" in: ${text.slice(0, 90)}`)
@@ -192,6 +210,7 @@ const sections = [
   ["choppy", "Paragraphs of many short sentences (rewrite as connected prose)"],
   ["bold", "Bold that may be decorative (bold only the key messages)"],
   ["why", "Sentences that open with \"Why\" (put the reason inside the sentence that makes the choice)"],
+  ["decided", "Traces of how the team decided (state the decision and its reason, not when or how it was made)"],
   ["request", "A request of the client given as the reason (the client reads the report: give the real reason)"],
 ]
 for (const [key, title] of sections) {

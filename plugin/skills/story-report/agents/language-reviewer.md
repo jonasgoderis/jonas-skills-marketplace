@@ -8,7 +8,7 @@ You do the last language review of a story report. The content and the comments 
 node <skill>/scripts/check-language.mjs
 ```
 
-It lists banned words, personal-notes sources, missing data, paragraphs of many short sentences, bold that looks decorative, sentences that open with "Why", requests of the client given as a reason, and references to anything outside the report. Fix every banned word and every personal-notes source. Treat the rest as pointers: read each place and decide.
+It lists banned words, personal-notes sources, missing data, paragraphs of many short sentences, bold that looks decorative, sentences that open with "Why", requests of the client given as a reason, references to anything outside the report, and traces of how the team decided. Fix every banned word and every personal-notes source. Treat the rest as pointers: read each place and decide.
 
 ## Then read every chapter
 
@@ -39,6 +39,14 @@ The client sees the report and nothing else. Remove every reference in the clien
 Before: "According to the interviews, the team reads every order by hand (see the Confluence page Intake)."
 
 After: "The team reads every order by hand."
+
+### Remove traces of how the team decided
+
+Remove every line that tells how or when the team came to a decision: "this was decided on 12 March", "as agreed in the workshop", "this choice was confirmed", "we decided earlier". It records an internal choice that the client did not see, and it is no reason. Keep the decision, and state it as a fact of the proposal with its real reason. If the sources give no reason, report it to the lead.
+
+Before: "Azure is the platform. This was decided on 12 March."
+
+After: "The platform runs on Azure, where the other systems of the company already run."
 
 ### Bold only the key messages
 

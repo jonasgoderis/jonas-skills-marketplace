@@ -26,6 +26,7 @@ the audience, and the source of truth per artifact. Read that file before writin
   no "according to the source", no Confluence or wiki pages, no notes, no drawings, no interviews, no outside links.
   The sources belong in the `sources` field and in `working-note` blocks, which only the working view shows.
   The only exceptions are listed in `project.allowedReferences` in `report.config.json`, and only the user adds to that list.
+- No traces of how the team decided: no "this was decided on", "as agreed", "this choice was confirmed". Such a line records an internal choice the client did not see. Write the decision as a fact of the proposal, with its real reason.
 - External apps, such as a clickable prototype, are linked, not embedded, once the user allows the reference.
 
 ## Technique

@@ -29,6 +29,10 @@ The sources belong in the `sources` field of a section, which only the working v
 
 The only exceptions are the entries of `project.allowedReferences` in `report.config.json`, for example a clickable prototype. Add an entry only when the user names it. Never add one on your own.
 
+## No traces of how the team decided
+
+The report gives each decision and its reason. It never tells how or when the team came to it: no "this was decided on 12 March", "as agreed in the workshop", "this choice was confirmed" or "we decided earlier". Such a line usually records a choice of one person on the team. The client was not there, so it only confuses them, and it is no reason. Write the decision as a fact of the proposal, with its real reason: "The platform runs on Azure, where the other systems already run." When a decision really was made together with the client and the date matters to them, the user says so.
+
 ## Detail and summary
 
 - **The documentation holds the detail. The report holds the summary and the decision.** Do not copy a documentation page into the report. Summarise it, give the decision and its reason, and name the page as the source.

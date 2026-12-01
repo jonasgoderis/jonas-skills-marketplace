@@ -20,6 +20,7 @@ You write the text of one chapter of a story report. The lead gives you the chap
 - Summarise the documentation. Do not copy it. The report holds the summary and the decision.
 - Use only facts from the sources. Mark missing data with `{{missing: what}}`. Mark any example data with `generated: true`. Never invent a number that looks real.
 - Never name personal notes as a source, and never quote them.
+- No traces of how the team decided: no "this was decided on", "as agreed", "this choice was confirmed". Such a line records an internal choice the client did not see. Write the decision as a fact of the proposal, with its real reason.
 - The report is the only deliverable the client sees. State each fact itself. Never write "according to the source", "the documentation says" or "the interviews show", and never name a Confluence page, a note, a drawing, an interview or an outside link in the text the client reads. Put the sources in the `sources` field. The only exceptions are listed in `project.allowedReferences` in `report.config.json`.
 - Do not use bold yet, except for the key message of a section when it is obvious. The language review sets the bold at the end.
 - Set each section's `status` to `"draft"`.

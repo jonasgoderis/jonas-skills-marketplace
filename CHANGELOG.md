@@ -7,6 +7,7 @@
 
 - story-report: the text the client reads no longer refers to anything outside the report — no "according to the source", no documentation pages, notes, drawings, interviews or outside links. Sources stay in the working view, and the new setting `project.allowedReferences` holds the exceptions the user names. `check-language.mjs` fails on such a reference.
 - story-report: the reason for a choice sits inside the sentence that makes the choice, instead of in sentences that open with "Why", and a request of the client is never given as the reason. `check-language.mjs` points at both.
+- story-report: the report states each decision with its reason, and leaves out how or when the team came to it ("this was decided on", "as agreed"). `check-language.mjs` points at such lines.
 - story-report: the information, legend, C4 and process panels of a diagram draw a line between their sections.
 
 ## [1.20.0] - 2026-11-30
