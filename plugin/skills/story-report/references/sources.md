@@ -17,6 +17,22 @@ Every section lists where its material comes from. The working view shows the so
 
 Name interviewed people by role, never by name. An interview is a source of what a role experiences. A name in the report is personal data that the client does not need.
 
+## The report is the only deliverable
+
+The client sees the report and nothing else. So the text the client reads never refers to anything outside the report:
+
+- No phrases about sources, such as "according to the source", "the documentation says", "as documented in Confluence" or "the interviews show". State the fact itself. "Intake takes three weeks" is the sentence, not "According to the interviews, intake takes three weeks."
+- No names of the places where the material lives: no Confluence or wiki pages, no notes or vault, no draw.io files, no interview transcripts, no folders, no tickets.
+- No links to anything outside the report.
+
+The sources belong in the `sources` field of a section, which only the working view shows. The team checks the claims there. A `working-note` block may also name them, because it shows in the working view only.
+
+The only exceptions are the entries of `project.allowedReferences` in `report.config.json`, for example a clickable prototype. Add an entry only when the user names it. Never add one on your own.
+
+## No traces of how the team decided
+
+The report gives each decision and its reason. It never tells how or when the team came to it: no "this was decided on 12 March", "as agreed in the workshop", "this choice was confirmed" or "we decided earlier". Such a line usually records a choice of one person on the team. The client was not there, so it only confuses them, and it is no reason. Write the decision as a fact of the proposal, with its real reason: "The platform runs on Azure, where the other systems already run." When a decision really was made together with the client and the date matters to them, the user says so.
+
 ## Detail and summary
 
 - **The documentation holds the detail. The report holds the summary and the decision.** Do not copy a documentation page into the report. Summarise it, give the decision and its reason, and name the page as the source.

@@ -28,7 +28,7 @@ Keep them when you change the application.
 ## Before a publish
 
 1. The language review has run (step 8 of the workflow).
-2. `node <skill>/scripts/check-language.mjs` reports no banned words and no personal-notes sources. Each `{{missing: …}}` that remains is one the user agreed to ship.
+2. `node <skill>/scripts/check-language.mjs` reports no banned words, no personal-notes sources and no references to anything outside the report. Each `{{missing: …}}` that remains is one the user agreed to ship.
 3. The layout review has run on the final text.
 4. Every section the client sees has status `ready`, or the user agreed to ship it as a draft.
 5. `npm run build` passes.

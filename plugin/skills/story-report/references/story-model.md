@@ -37,7 +37,11 @@ The bridges make the chapters one story. Read the bridges in a row: they should 
 | `status` | `empty`, `draft` or `ready`. The text file overrides it with its own status, so `story.ts` usually keeps `empty`. |
 | `sources` | Where the material comes from. See `sources.md`. An empty list shows a red "No source yet" line in the working view. |
 
-A `decision` section holds the options, the recommendation and the reasons. Every choice in the report has a clear "why". The reader of a think-phase or presales report is asked to trust a direction. The reasons are what they check.
+A `decision` section holds the options, the recommendation and the reasons. Every choice in the report has a clear reason. The reader of a think-phase or presales report is asked to trust a direction. The reasons are what they check.
+
+Put the reason inside the sentence that makes the choice: "We start with the intake, because 70% of the errors start there." A sentence or heading that opens with "Why" reads like a form to fill in. Use it only when the text really answers a question the reader asks.
+
+The client reads the report. So never name the client as the reason for a choice ("because the client asks", "as the client wants"). A request is not a reason. Give the reason the client would give.
 
 ## Pages below a chapter
 

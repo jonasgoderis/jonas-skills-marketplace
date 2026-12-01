@@ -1280,7 +1280,7 @@ function LegendPanel({ flowId, items, working, onClose }: { flowId: string; item
       {/* A legend with more than one kind of sample shows the shapes, the lines and the signs each under a small heading. */}
       <div tabIndex={0} className="min-h-0 flex-1 space-y-6 overflow-y-auto p-6 text-[0.9375rem] leading-snug outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-inset max-sm:p-5">
         {groups.map((g) => (
-          <section key={g.id} aria-label={groups.length > 1 ? g.name : undefined}>
+          <section key={g.id} aria-label={groups.length > 1 ? g.name : undefined} className="border-t pt-6 first:border-t-0 first:pt-0">
             {groups.length > 1 && <h4 className="text-muted-foreground mb-3 text-xs font-semibold tracking-wide uppercase">{g.name}</h4>}
             <ul className="space-y-3.5">
               {g.items.map((i) => (
@@ -1500,7 +1500,8 @@ function ProcessPanel({
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section>
+    // A line above each part, except the first, shows where one part ends and the next begins.
+    <section className="border-t pt-6 first:border-t-0 first:pt-0">
       <h4 className="text-muted-foreground mb-2 text-xs font-semibold tracking-wide uppercase">{title}</h4>
       {children}
     </section>
