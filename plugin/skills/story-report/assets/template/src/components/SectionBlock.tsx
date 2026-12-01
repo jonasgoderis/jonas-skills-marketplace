@@ -95,7 +95,13 @@ export function SectionBlock({ chapterId, pageId, section, index }: { chapterId:
 
       {workingView.on && (
         // Every source is one unit. A long line breaks between two sources, not inside one.
-        <div {...IGNORE} className="text-muted-foreground mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-1 px-1 text-[0.8125rem] leading-relaxed">
+        // The reviewer can comment on the sources, for example on a wrong page name. The sources live in the structure file.
+        <div
+          {...markFixed(
+            "section-sources",
+            section.sources.length === 0 ? "No source yet" : `Sources: ${section.sources.map((source) => `${sourceLabel[source.where]}: ${source.name}`).join("; ")}`,
+          )}
+          className="text-muted-foreground mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-1 px-1 text-[0.8125rem] leading-relaxed">
           <span className="text-xs font-semibold tracking-wide uppercase">Source</span>
           {section.sources.length === 0 ? (
             <span className="text-destructive">No source yet. This content still has to be made.</span>

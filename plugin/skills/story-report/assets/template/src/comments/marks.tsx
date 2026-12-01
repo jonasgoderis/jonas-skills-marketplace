@@ -62,9 +62,13 @@ export function markItem(kind: string): Attrs {
   return COMMENTS_ENABLED ? { "data-comment-item": kind } : NONE
 }
 
-/** The mark of an element that exists once per page or once per section, for example "chapter-title" or "section-title". */
-export function markFixed(name: string): Attrs {
-  return COMMENTS_ENABLED ? { "data-comment-fixed": name } : NONE
+/**
+ * The mark of an element that exists once per page or once per section, for example "chapter-title" or "section-title".
+ * `text` replaces the visible text in the snapshot, as for `markBlock`.
+ */
+export function markFixed(name: string, text?: string): Attrs {
+  if (!COMMENTS_ENABLED) return NONE
+  return text === undefined ? { "data-comment-fixed": name } : { "data-comment-fixed": name, "data-comment-text": text }
 }
 
 /** The mark of a diagram. `tab` is the id of the diagram in `flows.json`. Nodes and lines inside it get `markNode` and `markEdge`. */
