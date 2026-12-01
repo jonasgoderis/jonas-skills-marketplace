@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { cn } from "cn"
 import { PencilLine, Workflow } from "lucide-react"
-import { IGNORE, markBlock, markItem } from "@/comments/marks"
+import { markBlock, markItem } from "@/comments/marks"
 import { PROSE, subpart } from "@/lib/subparts"
 import { useWorkingView } from "@/lib/working-view"
 import { withTerms } from "./terms"
@@ -365,12 +365,13 @@ export function FigurePlaceholder({ title, text, note }: { title: string; text: 
  * A note for the team about content that is still missing or still open, for example a figure without a source.
  * It shows only in the working view. With the working view off, the client sees nothing of it.
  * `title` says what is missing. The text says why it is missing and where the answer must come from.
+ * The reviewer can comment on it, like on any other block. The comment points to the chapter file that holds the note.
  */
 export function WorkingNote({ title, children }: { title: string; children: ReactNode }) {
   const workingView = useWorkingView()
   if (!workingView.on) return null
   return (
-    <aside {...IGNORE} className="border-brand-strong/70 bg-card rounded-xl border-2 border-dashed px-6 py-5 sm:px-7 sm:py-6">
+    <aside {...markBlock("working-note")} className="border-brand-strong/70 bg-card rounded-xl border-2 border-dashed px-6 py-5 sm:px-7 sm:py-6">
       <p className="text-brand-strong mb-2 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
         <PencilLine aria-hidden className="size-4" /> To complete · working view only
       </p>

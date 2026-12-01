@@ -47,6 +47,7 @@ Where text lives, so the fixer finds it fast:
 - If the element is gone, or the request no longer applies, resolve with a note that says so.
 - If the reviewer's answer means that nothing has to change, resolve with "Nothing changed" and one sentence on why.
 - Comments added during a round are not claimed. Leave them for the next round.
+- **Working-view parts get comments too.** A comment on a working note points to the chapter file that holds the note. A comment on the source line of a section points to `src/content/story.ts`, where the sources live. Such a comment is for the team, so it never adds text that the client sees, unless it asks for that.
 
 ## The source check (sync rule)
 

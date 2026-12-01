@@ -48,7 +48,7 @@ Register a new chapter file in `src/content/chapters/index.ts`. The key of `sect
 | `link-cards` | Cards that open another page of the report. | For an overview with a card per sub-page. |
 | `image` | A static picture. | Put the file in `public/images/` and write `src: "images/<file>"`. |
 | `placeholder` | A diagram or image that is not ready. | `text` is for every reader. `note` shows in the working view only. |
-| `working-note` | Something the team must still complete. | It shows in the working view only. |
+| `working-note` | Something the team must still complete. | It shows in the working view only. The reviewer can comment on it, like on any other block. |
 | `group` | A sub-heading with the blocks that belong to it. | It shows in "On this page". |
 | `diagram` | An interactive draw.io diagram. | `tab` is the name of the draw.io tab. See `diagrams.md`. |
 | `sequence` | A Mermaid sequence diagram. | See `diagrams.md`. |

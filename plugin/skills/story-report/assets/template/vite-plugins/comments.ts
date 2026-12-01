@@ -296,7 +296,7 @@ export function comments(): Plugin {
     // A title, a question, a thread line and a bridge sentence live in the structure file.
     // A match in another file is then a code comment that repeats the words, so only the structure file is listed.
     const inStructure =
-      ["chapter-title", "section-title", "thread"].includes(anchor.kind as string) || ["page-question", "bridge"].includes(anchor.fixed as string)
+      ["chapter-title", "section-title", "thread"].includes(anchor.kind as string) || ["page-question", "bridge", "section-sources"].includes(anchor.fixed as string)
     const structureHit = scored.find((hit) => hit.file === STRUCTURE)
     // A weak match is a file that only shares a few words with the element. It is left out, because it would send the fix to the wrong file.
     const best = scored[0]?.score ?? 0
@@ -304,13 +304,14 @@ export function comments(): Plugin {
     for (const hit of strong.slice(0, 3)) result.push({ file: hit.file, line: hit.line, note: "text match" })
 
     // Without a text match, the text file of the chapter is the best place to start. The text of a diagram is not in that file.
-    if (scored.length === 0 && !isDiagram && chapterFile && fs.existsSync(path.join(root, chapterFile))) {
+    if (scored.length === 0 && !isDiagram && anchor.fixed !== "section-sources" && chapterFile && fs.existsSync(path.join(root, chapterFile))) {
       result.push({ file: chapterFile, note: "text file of this chapter; no text match" })
     }
     // The titles, the questions and the thread lines live in the structure file.
-    if (["chapter-title", "section-title", "thread", "page", "section"].includes(anchor.kind as string)) {
+    // The sources of a section live there too.
+    if (["chapter-title", "section-title", "thread", "page", "section"].includes(anchor.kind as string) || anchor.fixed === "section-sources") {
       if (!result.some((entry) => entry.file === STRUCTURE)) {
-        result.push({ file: STRUCTURE, note: "the structure: titles, questions and thread lines" })
+        result.push({ file: STRUCTURE, note: "the structure: titles, questions, thread lines and sources" })
       }
     }
     return result

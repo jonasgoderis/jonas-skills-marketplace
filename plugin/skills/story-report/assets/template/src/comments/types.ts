@@ -55,7 +55,7 @@ export interface CommentAnchor {
   edgeId?: string
   /**
    * The name of an element that exists once per page or section and has no kind of its own:
-   * "page-question", "bridge", "section-placeholder", "cover-title" and "cover-lead". Its kind is then "element".
+   * "page-question", "bridge", "section-placeholder", "section-sources", "cover-title" and "cover-lead". Its kind is then "element".
    */
   fixed?: string
   /**
