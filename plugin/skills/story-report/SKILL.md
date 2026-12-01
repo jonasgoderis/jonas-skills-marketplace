@@ -119,7 +119,7 @@ Comments on the published report are an optional later phase. They need a data s
 - **Write plain sentences, one idea per sentence**, in the language variant of the project. Avoid the banned words of the project.
 - **Never change a drawing of the user without asking.** A draw.io file is the user's work, and a change in it is hard to spot. Ask, or change only the texts the report keeps itself.
 - **The report is the only deliverable the client sees.** The client-facing text never refers to anything outside the report: no "according to the source", no Confluence or wiki pages, no notes, no drawings, no interviews, no outside links. The sources belong in the working view. The user names any exception, and it goes into `project.allowedReferences`. See `references/sources.md`.
-- **No traces of how the team decided.** no "this was decided on", "as agreed", "this choice was confirmed". Such a line records an internal choice the client did not see. Write the decision as a fact of the proposal, with its real reason. See `references/sources.md`.
+- **No traces of how the team decided.** Write no "this was decided on", "as agreed", "this choice was confirmed". Such a line records an internal choice the client did not see. Write the decision as a fact of the proposal, with its real reason. See `references/sources.md`.
 - **External apps are linked, not embedded**, once the user allows the reference. A clickable prototype, for example, gets a link block.
 - **A layout fix goes into the shared block**, not into one chapter.
 - **Diagram icons are per project.** They go into `src/assets/diagram-icons/`. The template ships none.
