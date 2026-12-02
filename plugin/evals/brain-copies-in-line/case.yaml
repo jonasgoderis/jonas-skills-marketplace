@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: brain-copies-in-line
+tags: [trigger, project-brain]
+description: >
+  A note changed; are its Confluence page and Word deliverable still in line? Said without the word sync.
+context:
+  scaffold_script: scaffold.sh

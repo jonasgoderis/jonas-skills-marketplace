@@ -10,6 +10,7 @@ should not) or `behaviour` (once it fires, does it do the job right).
 | `evaluate-session` | 8 | 4 |
 | `drawio-conventions` | 7 | 6 |
 | `story-report` | 8 | 0 |
+| `project-brain` | 11 | 0 |
 
 ```sh
 scripts/eval.sh                     # everything
@@ -288,3 +289,28 @@ First run, the models pinned in `scripts/eval.sh`, recorded 2026-11-30:
 Two positives (`add-cost-chapter`, `fix-open-comments`) and one near miss
 (`word-doc-findings`) end on the eight-turn cap. That is expected: the grader
 only asks whether the skill was called.
+
+## project-brain
+
+The trigger positives cover starting a brain without the skill's name
+(`brain-start-new`), a new version of a source document said without the word
+"refresh" (`brain-new-version`), logging a decision (`brain-record-decision`),
+two sources that disagree (`brain-sources-disagree`), a changed note whose Confluence page and Word
+deliverable may be out of date (`brain-copies-in-line`), Word review comments to
+apply everywhere (`brain-word-comments-back`), and the standalone check asked in
+plain words before sending (`brain-clean-before-send`). The last six run in a
+folder that already has a brain in `Context/`, added by the snippet
+`existing-brain.sh`. It also writes two published copies into `00_PUBLISHED.md`:
+a Confluence row and a real `Output/proposal.docx` with one review comment. The
+snippet builds that file with `zip`, so the sandbox needs `zip`.
+
+The near misses are the skill's neighbours: a session handover
+(`brain-handover-near-miss`, which belongs to `context-handover`), archiving a
+session before a plan lapses (`brain-archive-near-miss`, which belongs to
+`session-handoff`), and one-off summaries of a document
+(`brain-summarise-near-miss`) and of a Confluence page
+(`brain-confluence-summary-near-miss`). They run in a folder without a brain. In a brain
+folder the skill is meant to add a short changelog entry next to a handoff, so a
+near miss there would not be a fair test.
+
+No run has been recorded yet.

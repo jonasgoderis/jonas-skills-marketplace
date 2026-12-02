@@ -64,6 +64,17 @@ deck-from-findings          report-project
 word-doc-findings           report-project
 drawio-add-cache            report-project
 one-page-pain-points        report-project
+brain-start-new             brain-project
+brain-new-version           brain-project    existing-brain
+brain-record-decision       brain-project    existing-brain
+brain-sources-disagree      brain-project    existing-brain
+brain-handover-near-miss    brain-project
+brain-archive-near-miss     brain-project
+brain-summarise-near-miss   brain-project
+brain-copies-in-line        brain-project    existing-brain
+brain-confluence-summary-near-miss brain-project
+brain-word-comments-back    brain-project    existing-brain
+brain-clean-before-send     brain-project    existing-brain
 '
 
 CHECK=0

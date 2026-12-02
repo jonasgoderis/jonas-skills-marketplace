@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: brain-archive-near-miss
+tags: [trigger, project-brain]
+description: >
+  Near miss: archiving a session before a plan lapses. That is session-handoff's job.
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: brain-word-comments-back
+tags: [trigger, project-brain]
+description: >
+  Reviewer comments came back in the Word proposal; apply them to the notes and the Confluence page.
+context:
+  scaffold_script: scaffold.sh
