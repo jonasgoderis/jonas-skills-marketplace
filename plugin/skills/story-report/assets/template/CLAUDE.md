@@ -57,4 +57,8 @@ The rules that always hold:
 - Two subagents never edit the same file.
 - Only the reviewer confirms a comment. Never create or delete a comment. Never write to `comments/archive/`.
 - If you stop before a fix is done, run `npm run comments -- release <id>`.
-- Every resolve note ends with a line "Source check: nothing to change" or "Source check: changed <page, drawing or note>, <what>".
+- A comment that changes a fact or a choice of the product, or that adds information such as a reason or a caveat, is synced to every
+  source of truth in `report.config.json` that holds the same fact. Change the documentation pages and the notes directly.
+  Ask before you change a drawing. A wording or layout comment changes only the report.
+- Every resolve note ends with a line "Source check: nothing to change", "Source check: changed <page, drawing or note>, <what>",
+  or "Source check: not done, <place> not reachable, <what must change>".
