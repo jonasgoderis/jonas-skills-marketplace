@@ -1,6 +1,12 @@
 # Changelog
 
 
+## [1.20.3] - 2026-12-02
+
+### Changed
+
+- story-report: a comment that changes a fact or adds information is synced to the documentation and the notes directly, and to a drawing only after asking. A source of truth that cannot be reached is named in the resolve note (`Source check: not done, …`) instead of being skipped. The report template's `CLAUDE.md` now states the sync rule itself.
+
 ## [1.20.2] - 2026-12-01
 
 ### Fixed

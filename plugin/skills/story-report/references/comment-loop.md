@@ -56,11 +56,13 @@ A comment can show a fault that also exists in the sources of the report. For ev
 | Kind | Examples | What to do |
 | --- | --- | --- |
 | **Wording or layout** | Rewording, a clearer explanation of the same thing, a reorder, a renamed title, a colour, a layout change. | Change only the report. No sync. |
-| **A functional or technical change** | A choice or a fact that changes the product: where a step happens, which component does something, a decision. | Sync it to every place where the project keeps it: the documentation pages, the drawings, the notes. Make the changes directly. Do not only report them. |
+| **A functional or technical change** | A choice or a fact that changes the product: where a step happens, which component does something, a decision. | Sync it to every place where the project keeps it. Change the documentation pages and the notes directly. Do not only report them. Ask before you change a drawing (see below). |
 | **Extra information** | The "why" of a choice, a caveat, a definition, a figure. | Not functional, but important. Add it to the same places. |
 
 The places come from `sourcesOfTruth` in `report.config.json` and from the sources of the section. Some projects name a different source of truth per artifact, for example a decision log kept in notes. Follow the project rules.
 
+- **Ask before you change a drawing.** A draw.io file is the user's work, and a change in it is hard to spot. Name the file, the tab and the change in an `ask`, and resolve the rest of the comment. The documentation pages and the notes are changed directly.
+- **Say when a place cannot be reached.** When a source of truth cannot be read or written in this session, for example because the Confluence connector is not connected or the vault folder is not mounted, do not skip it in silence. End the resolve note with `Source check: not done, <place> not reachable, <what must change>`, so the user can make the change or connect the place.
 - **Back up a drawing or a note before you change it.** Copy it to a folder `_backup <date>` next to it. A drawing has no undo history once it is saved by a script.
 - **Ask first** when a source change is large or unclear: when it changes a decision that the reviewer did not name.
 - The source check does not change the source rule. The report still never names personal notes as a source.
@@ -72,6 +74,7 @@ The note says what changed, in one or two plain sentences. Its last line is the 
 ```
 Source check: nothing to change
 Source check: changed <page, drawing or note>, <what>
+Source check: not done, <place> not reachable, <what must change>
 ```
 
 Example: `Moved the approval step before the upload in the flow text. Source check: changed Confluence "Order flow", step 3 now names the approval first; changed Architecture/flows.drawio, tab "Order", label of step 3.`

@@ -94,7 +94,7 @@ The rules that matter most:
 - Run the `npm run comments` commands in the reviewer's own folder, through the shell on the reviewer's computer. The development server there writes the comment files. A copy elsewhere is old at once.
 - Fix only what the comment asks. Ask when a comment is unclear or asks for content without a source. Do not guess.
 - Only the reviewer confirms a comment. Never create or delete a comment. Never write to `comments/archive/`.
-- A change to a fact or a choice of the product is synced to every place where the project keeps it. A change of wording is not. `comment-loop.md` has the rule and the format of the resolve note.
+- A change to a fact or a choice of the product is synced to every place where the project keeps it. The documentation and the notes are changed directly, and a drawing only after asking. A change of wording is not synced. A place that cannot be reached is named in the resolve note, never skipped in silence. `comment-loop.md` has the rule and the format of the resolve note.
 
 ## Step 8. Language review, last
 
