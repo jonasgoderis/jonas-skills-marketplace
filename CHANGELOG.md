@@ -1,6 +1,14 @@
 # Changelog
 
 
+## [1.21.0] - 2026-12-02
+
+### Added
+
+- `project-brain`, a skill that keeps a folder of short, sourced notes beside a project's documents: a document index with file sizes to spot new versions, a decision log, open questions and conflicting sources, and a changelog entry per session. It sets up a brain, adds sources, refreshes the brain against the folder (`index-diff.sh`) and closes a session with an updated status block.
+- project-brain: publishing renders a standalone copy for its readers, with no references to the notes, local paths or internal document IDs. `standalone-check.sh` stops a copy that still holds one, including in Word comments, headers and footnotes.
+- project-brain: a local ledger tracks every copy of the notes (Confluence pages, Word files, web apps). `sync-check.sh` reports stale and edited copies and open Word comments, and `reconcile` brings a change from any copy back through the notes to every copy.
+
 ## [1.20.3] - 2026-12-02
 
 ### Changed
