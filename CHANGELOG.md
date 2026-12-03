@@ -1,6 +1,12 @@
 # Changelog
 
 
+## [1.21.1] - 2026-12-03
+
+### Changed
+
+- story-report: the list "On this page" shows the section numbers and marks the entry the reader is in with an accent line, a light tint and bold text. The section of a marked sub-part is marked too, without the tint. The layout review checks the list at every wide viewport.
+
 ## [1.21.0] - 2026-12-02
 
 ### Added
