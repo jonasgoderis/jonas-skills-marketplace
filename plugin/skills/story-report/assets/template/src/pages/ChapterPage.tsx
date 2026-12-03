@@ -78,9 +78,11 @@ export function ChapterPage({
     sections.map((section) => section.id),
     listShown,
   )
-  const entries: PageListEntry[] = sections.map((section) => ({
+  const entries: PageListEntry[] = sections.map((section, index) => ({
     key: section.id,
     title: section.title,
+    // The same number as above the section title (see SectionBlock).
+    number: String(index + 1).padStart(2, "0"),
     href: sectionHref(section.id),
     element: () => document.getElementById(section.id),
     children: (subparts[section.id] ?? []).map((part) => ({

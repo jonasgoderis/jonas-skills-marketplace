@@ -85,6 +85,8 @@ After every content change, a separate subagent reviews the layout. This step is
 
 Give the reviewer `agents/layout-reviewer.md` as its brief. It runs `scripts/layout-shots.mjs`. The script takes real screenshots at 1440x900, 1920x1080, 1280x800 and 390x800, with the working view on and off. It also lists likely problems. The reviewer opens every screenshot of the changed pages, not only the list and not a sample. A problem at one viewport is usually invisible at the others, and the script's checks miss most visual problems. A fix goes into the shared block, so every chapter gets it.
 
+The list "On this page" stands at the right of a chapter page, a sub-page and the definitions page. The list shows the section numbers and marks the current entry with the accent line (the AE orange in the AE brand), a light tint of the accent colour and bold text. The section of a marked sub-part is marked too, without the tint. The component is `src/components/content/page-list.tsx`.
+
 ## Step 7. The comment loop
 
 The reviewer leaves comments in the running page. Each comment is a JSON file in `comments/open/`. Read `references/comment-loop.md` and follow it. It covers reading, planning, claiming, fixing, the source check, resolving and reporting. Run as many rounds as the user wants.

@@ -160,9 +160,11 @@ export function DefinitionsPage({ termId }: { termId?: string }) {
 
       {/* The same list as on a chapter page. It also keeps the page at the same place as a chapter on a very wide screen. */}
       <PageList
-        entries={groups.map((group) => ({
+        entries={groups.map((group, index) => ({
           key: group.id,
           title: group.title,
+          // The same number as above the group title.
+          number: String(index + 1).padStart(2, "0"),
           onSelect: () => document.getElementById(`group-${group.id}`)?.scrollIntoView({ block: "start" }),
           element: () => document.getElementById(`group-${group.id}`),
         }))}
