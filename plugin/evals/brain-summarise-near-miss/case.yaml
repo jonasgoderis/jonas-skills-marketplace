@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: brain-summarise-near-miss
+tags: [trigger, project-brain]
+description: >
+  Near miss: a one-off summary of a document, with no brain to maintain.
+context:
+  scaffold_script: scaffold.sh

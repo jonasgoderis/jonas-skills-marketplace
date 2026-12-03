@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: brain-clean-before-send
+tags: [trigger, project-brain]
+description: >
+  The standalone check, asked in plain words before sending a deliverable.
+context:
+  scaffold_script: scaffold.sh

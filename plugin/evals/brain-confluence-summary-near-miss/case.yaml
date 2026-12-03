@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: brain-confluence-summary-near-miss
+tags: [trigger, project-brain]
+description: >
+  Near miss: a one-off summary of a Confluence page, in a folder without a brain.
+context:
+  scaffold_script: scaffold.sh
