@@ -1,6 +1,15 @@
 # Changelog
 
 
+## [1.22.0] - 2026-12-04
+
+### Added
+
+- **short-adr**: a new skill that writes an Architecture Decision Record (ADR), or rewrites a long one, as a short ADR that a decision-maker reads fully in one or two screens. The ADR has a fixed set of seven sections, an options table with Pros and Cons rows, and a "what we accept in return" sentence.
+- **short-adr**: rewriting a long ADR archives the long version first, overwrites the original in place so links keep working, and reports what was dropped and why.
+- **short-adr**: a check script verifies the structure and the announced counts, and lists every number per section so costs can be cross-checked. A converter turns the Markdown note into Confluence HTML, so the Obsidian note and the Confluence page carry the same text.
+- Six eval cases for short-adr: two trigger positives, three near misses (an options study, a question about an existing ADR, a project-brain decision log) and one behavioural rewrite.
+
 ## [1.21.1] - 2026-12-03
 
 ### Changed
