@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: adr-rewrite-long
+tags: [behaviour, short-adr]
+description: >
+  Rewrite a long ADR. The long version is archived under its own title in an Archive folder, the original file is overwritten in place with the short structure, and the change history, the full NFR list and the assumption table are gone. Checked on the files.
+context:
+  scaffold_script: scaffold.sh
