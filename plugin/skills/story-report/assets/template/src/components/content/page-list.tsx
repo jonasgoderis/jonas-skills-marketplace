@@ -15,6 +15,8 @@ export interface PageListEntry {
   key: string
   /** The text in the list. */
   title: string
+  /** The number of a section ("01"), the same number as above its title in the page. Sub-parts have none. */
+  number?: string
   /** The full title, when the list shows a shorter text or may cut the text. */
   full?: string
   /** The address of the entry. Without it, `onSelect` handles the click. */
@@ -128,12 +130,12 @@ export function PageList({ entries }: { entries: PageListEntry[] }) {
         <p className="text-muted-foreground mb-4 text-xs font-semibold tracking-wide uppercase">On this page</p>
         {/* The links overlap the line at the left by one pixel. The line belongs to the list, so nothing sticks out of the scroll box. */}
         <div ref={scroller} className="page-list min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <ul className="space-y-3 border-l text-sm leading-snug">
+          <ul className="space-y-0.5 border-l text-sm leading-snug">
             {entries.map((entry) => (
               <li key={entry.key}>
                 <EntryLink entry={entry} level={1} active={active} onPick={pick} />
                 {entry.children && entry.children.length > 0 && (
-                  <ul className="mt-2 space-y-1.5">
+                  <ul className="mt-0.5">
                     {entry.children.map((child) => (
                       <li key={child.key}>
                         <EntryLink entry={child} level={2} active={active} onPick={pick} />
@@ -155,25 +157,40 @@ const HAND_EVENTS = ["wheel", "touchstart", "keydown"] as const
 
 function EntryLink({ entry, level, active, onPick }: { entry: PageListEntry; level: 1 | 2; active: Active; onPick: (entry: PageListEntry) => void }) {
   const current = active.current === entry.key
-  // The section of the marked sub-part gets the quiet mark: dark text, no orange line.
+  // The section of the marked sub-part is marked too, a little quieter: bold text and an accent-coloured number, a thin accent line, no tint.
   const inPath = !current && level === 1 && active.section === entry.key
   const className = cn(
-    "-ml-px block rounded-r-sm border-l text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+    // The line at the left is 2 pixels wide and overlaps the grey line of the list, so the marked entry stands out.
+    "-ml-px flex items-baseline gap-2.5 rounded-r-md border-l-2 pr-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
     // A sub-part stands deeper and is a little smaller than a section. It keeps the same grey, so its text stays readable (contrast 4.5:1).
-    level === 1 ? "pl-4" : "pl-7 text-[0.8125rem] leading-snug",
+    // The space above and below the text sits inside the entry, so the tint never touches the text. The list itself adds little space between entries.
+    level === 1 ? "py-1.5 pl-3.5" : "py-[0.3125rem] pl-[2.75rem] text-[0.8125rem] leading-snug",
     current
-      ? "border-primary text-foreground"
+      ? // The entry that the reader is in: the accent line, a light tint of the accent colour and bold text.
+        cn("border-primary bg-primary/10 text-foreground", level === 1 ? "font-bold" : "font-semibold")
       : inPath
-        ? "text-foreground border-transparent"
-        : "text-muted-foreground hover:text-foreground hover:border-primary border-transparent",
+        ? "border-primary/50 text-foreground font-bold"
+        : "text-muted-foreground hover:text-foreground hover:border-primary/50 border-transparent",
   )
+  // The number of a section, in the style of the number above the section title: in the accent colour when the section is marked.
+  const number = entry.number ? (
+    <span aria-hidden className={cn("w-5 shrink-0 text-xs font-semibold tabular-nums", current || inPath ? "text-brand-strong" : "text-muted-foreground")}>
+      {entry.number}
+    </span>
+  ) : null
   // A long sub-part title takes two lines at most. The full title shows on hover.
-  const text = level === 2 ? <span className="line-clamp-2">{entry.title}</span> : entry.title
+  const text = (
+    <>
+      {number}
+      <span className={cn("min-w-0", level === 2 && "line-clamp-2")}>{entry.title}</span>
+    </>
+  )
   const tooltip = entry.full && entry.full !== entry.title ? entry.full : level === 2 ? entry.title : undefined
 
+  // A button is as wide as a link: the full width plus the pixel that overlaps the line.
   if (!entry.href) {
     return (
-      <button type="button" data-entry={entry.key} onClick={() => { onPick(entry); entry.onSelect?.() }} title={tooltip} aria-current={current ? "location" : undefined} className={cn(className, "w-full cursor-pointer")}>
+      <button type="button" data-entry={entry.key} onClick={() => { onPick(entry); entry.onSelect?.() }} title={tooltip} aria-current={current ? "location" : undefined} className={cn(className, "w-[calc(100%+1px)] cursor-pointer")}>
         {text}
       </button>
     )

@@ -22,6 +22,7 @@ The list in `report.json` is a starting point. It misses problems. Open every sc
 - **Line length.** Running text keeps to about 75 characters per line. A wide screen must not stretch it.
 - **Both views.** With the working view off, nothing for the team shows: no status, no sources, no working notes. With it on, the team information does not break the layout.
 - **The phone.** Nothing runs off the screen. The page never scrolls sideways.
+- **The list "On this page".** It is hidden below 1440 pixels. Above that, the section numbers stand in one column, the tint of the marked entry has space around its text, the sub-parts line up with the section titles, and nothing is cut at the right edge of the column (`w-48`, `2xl:w-56`).
 - **Fonts.** The heading font is on h1, h2 and display text only (the key message, quotes, key figures, the bridge, the chapter cards). Smaller headings, labels, tables and body text use the body font.
 
 ## Fix
