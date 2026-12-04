@@ -75,6 +75,12 @@ brain-copies-in-line        brain-project    existing-brain
 brain-confluence-summary-near-miss brain-project
 brain-word-comments-back    brain-project    existing-brain
 brain-clean-before-send     brain-project    existing-brain
+adr-new-decision            adr-project
+adr-went-with-x             adr-project
+adr-research-near-miss      adr-project
+adr-summary-near-miss       adr-project
+adr-rewrite-long            adr-project
+adr-brain-log-near-miss     brain-project    existing-brain
 '
 
 CHECK=0

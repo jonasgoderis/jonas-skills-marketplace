@@ -11,6 +11,7 @@ should not) or `behaviour` (once it fires, does it do the job right).
 | `drawio-conventions` | 7 | 6 |
 | `story-report` | 8 | 0 |
 | `project-brain` | 11 | 0 |
+| `short-adr` | 5 | 1 |
 
 ```sh
 scripts/eval.sh                     # everything
@@ -312,5 +313,29 @@ session before a plan lapses (`brain-archive-near-miss`, which belongs to
 (`brain-confluence-summary-near-miss`). They run in a folder without a brain. In a brain
 folder the skill is meant to add a short changelog entry next to a handoff, so a
 near miss there would not be a fair test.
+
+No run has been recorded yet.
+
+## short-adr
+
+The cases run in a fictional project with one long ADR, `ADR-003 API Gateway.md`,
+built by `fixtures/adr-project.sh`. That ADR has every fault a short ADR removes:
+change history in the text, a repeated summary, the full NFR list, an
+assumption table, rejected options as table columns and a long source list.
+
+The trigger positives are a new decision record that never says "short"
+(`adr-new-decision`) and a casual "we went with X, write it up for the board"
+that never says "ADR" (`adr-went-with-x`).
+
+The near misses are an options study before any decision
+(`adr-research-near-miss`), a question about what an existing ADR says
+(`adr-summary-near-miss`), and a one-line decision for a project brain's
+decision log (`adr-brain-log-near-miss`, which belongs to `project-brain` and
+runs in the brain fixture).
+
+The behavioural case `adr-rewrite-long` checks the files: the long version is
+archived under `Archive/` with its own title, the original file is overwritten
+in place with the seven sections, the change history, the assumptions and the
+unused NFRs are gone, and the Links section points to the archived version.
 
 No run has been recorded yet.

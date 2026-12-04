@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: adr-new-decision
+tags: [trigger, short-adr]
+description: >
+  A new decision to write up as an ADR, named as a decision record but not as short.
+context:
+  scaffold_script: scaffold.sh
