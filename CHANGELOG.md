@@ -1,6 +1,14 @@
 # Changelog
 
 
+## [1.23.0] - 2026-12-08
+
+### Changed
+
+- **project-brain**: a copy for a client no longer cites the client's own documents back to them. It states what we do, names a client document only when that document sets a commitment (by name and version, not the section), and uses at most one pointer to another section per paragraph. The brain's notes and copies for the team keep strict citations. The brain templates and the fallback rules say the same.
+- **project-brain**: the check before a copy leaves shows a patterns line, `section [0-9]`, that finds section references still left in a client copy.
+- **short-adr**, **story-report** and **report-house-style**: a sentence may now hold up to two ideas, and the sentences in a paragraph connect with linking words such as "because", "so" and "but". The old rule of one idea per sentence made the text choppy.
+
 ## [1.22.0] - 2026-12-04
 
 ### Added
