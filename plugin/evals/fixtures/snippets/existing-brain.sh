@@ -46,7 +46,7 @@ cat > 'docx/[Content_Types].xml' <<'DOC'
 <?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/comments.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml"/></Types>
 DOC
 cat > docx/word/document.xml <<'DOC'
-<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Harbor Lights: our proposal</w:t></w:r></w:p><w:p><w:r><w:t>Scope: a visitor app and a web portal (brief, section 1).</w:t></w:r></w:p></w:body></w:document>
+<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Harbor Lights: our proposal</w:t></w:r></w:p><w:p><w:r><w:t>Scope: we build a visitor app and a web portal.</w:t></w:r></w:p></w:body></w:document>
 DOC
 cat > docx/word/comments.xml <<'DOC'
 <?xml version="1.0" encoding="UTF-8"?><w:comments xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:comment w:id="0" w:author="Ana Ruiz"><w:p><w:r><w:t>The portal moved to phase 2 in the new brief. Please update the scope.</w:t></w:r></w:p></w:comment></w:comments>

@@ -106,7 +106,7 @@ The language review runs after the content and the comments are done. A language
 
 It does two things that the writers do not do well on their own:
 
-- It rewrites paragraphs made of many short sentences that read like a bullet list into connected prose. One idea per sentence still holds, but the sentences must lead into each other.
+- It rewrites paragraphs made of many short sentences that read like a bullet list into connected prose. Short sentences with at most two ideas each still hold, but the sentences must lead into each other.
 - It puts the key messages for the client in bold, so the eye finds them when it scans. Bold is never decoration. If everything is bold, nothing is.
 
 After the language review, run the layout review once more.
@@ -120,7 +120,7 @@ Comments on the published report are an optional later phase. They need a data s
 ## Rules that hold in every step
 
 - **The documentation holds the detail. The report holds the summary and the decision.** The documentation never links to the report, because the report is a snapshot and the documentation lives on.
-- **Write plain sentences, one idea per sentence**, in the language variant of the project. Avoid the banned words of the project. `references/writing.md` of the house style holds the writing rules that every deliverable shares.
+- **Write short, plain sentences, with at most two ideas each**, in the language variant of the project. Do not glue sentences together with a dash or a colon, and connect them with linking words such as "because", "so" and "but". Avoid the banned words of the project. `references/writing.md` of the house style holds the writing rules that every deliverable shares.
 - **Never change a drawing of the user without asking.** A draw.io file is the user's work, and a change in it is hard to spot. Ask, or change only the texts the report keeps itself.
 - **The report is the only deliverable the client sees.** The client-facing text never refers to anything outside the report: no "according to the source", no Confluence or wiki pages, no notes, no drawings, no interviews, no outside links. The sources belong in the working view. The user names any exception, and it goes into `project.allowedReferences`. See `references/sources.md`.
 - **No traces of how the team decided.** Write no "this was decided on", "as agreed", "this choice was confirmed". Such a line records an internal choice the client did not see. Write the decision as a fact of the proposal, with its real reason. See `references/sources.md`.

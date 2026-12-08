@@ -10,9 +10,9 @@ A good key message is a claim with its consequence, not a topic. "The intake tak
 
 The rest of the page supports that sentence. When a section does not support it, it belongs in another deliverable or nowhere.
 
-## Connected prose, one idea per sentence
+## Connected prose, short sentences
 
-Write plain sentences with one idea each, in the language variant of the project. But a paragraph of many short sentences reads like a bullet list, so connect the sentences. Each one leads into the next with the logic between them: "so", "because", "then", "that is why".
+Write short, plain sentences with at most two ideas each, in the language variant of the project. Do not glue sentences together with a dash or a colon. But a paragraph of many short sentences reads like a bullet list, so connect the sentences. Each one leads into the next with the logic between them: "so", "because", "then", "that is why".
 
 Before: "The team reads every order. This takes three weeks. Errors are found late. The price is then already set."
 

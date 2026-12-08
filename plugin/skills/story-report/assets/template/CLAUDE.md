@@ -14,7 +14,8 @@ the audience, and the source of truth per artifact. Read that file before writin
   Change the structure there, not in the pages.
 - The text of a chapter is in `src/content/chapters/<chapter id>.ts`, as blocks. Text never goes inside a component.
 - The facts about the report as a whole (client, title, the real case) are in `src/content/report.ts`.
-- Write plain sentences, one idea per sentence, in the language variant of the project.
+- Write short, plain sentences, with at most two ideas each, in the language variant of the project.
+  Do not glue sentences together with a dash or a colon. Connect them with linking words such as "because", "so" and "but".
 - Never use a banned word from `report.config.json` in the report.
 - Every choice in the report has a clear reason, inside the sentence that makes the choice. Do not open sentences or headings with "Why", unless the text answers a real question of the reader.
 - The client reads the report. Never write "because the client asks" or "as the client wants": a request is not a reason. Give the real reason.

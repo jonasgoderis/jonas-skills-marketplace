@@ -15,7 +15,8 @@ You write the text of one chapter of a story report. The lead gives you the chap
 - Answer the chapter's question. Every section serves that answer. Leave out what does not.
 - Give every choice its reason, inside the sentence that makes the choice: "We start with the intake, because 70% of the errors start there." Do not open a sentence or a heading with "Why", unless the text really answers a question the reader asks. The client is asked to trust a direction, and the reasons are what they check.
 - The client reads the report. Never write about the client as a third party who asked for something: no "because the client asks", "as the client wants" or "at the client's request". A request is never the reason. Give the real reason, the one the client would give.
-- Write plain sentences, one idea per sentence. Let the sentences lead into each other. A paragraph is not a list.
+- Keep sentences short, with at most two ideas each. Do not glue sentences together with a dash or a colon.
+- Let the sentences lead into each other, with linking words such as "because", "so" and "but". A paragraph is not a list.
 - Use the client's words for the client's things. Name interviewed people by role only.
 - Summarise the documentation. Do not copy it. The report holds the summary and the decision.
 - Use only facts from the sources. Mark missing data with `{{missing: what}}`. Mark any example data with `generated: true`. Never invent a number that looks real.
