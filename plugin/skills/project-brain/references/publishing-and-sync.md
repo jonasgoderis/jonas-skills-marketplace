@@ -18,7 +18,8 @@ Silent sync in both directions is not the goal. A tool that overwrites other peo
 | `[[Scope notes]]` | "the scope", as plain words, or the content itself |
 | `![[diagram.png]]` | the image itself, or nothing |
 | `notes/scope.md`, `/Users/...`, `~/...`, `00_START_HERE.md` | nothing |
-| `[IN-04 §1.7]`, the reader has the RFP | "RFP, section 1.7" |
+| `[IN-04 §1.7]`, a team copy, the reader has the RFP | "RFP, section 1.7" |
+| `[IN-04 §1.7]`, a client copy | nothing; state what we do. A document that sets a commitment keeps its name and version, not the section |
 | `[WD-02]`, an internal working document | nothing; keep the fact only if it stands without it |
 | `proposed`, `open`, `C3`, "Superseded" | nothing; a proposal to the reader reads "we propose" |
 

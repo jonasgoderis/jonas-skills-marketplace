@@ -9,7 +9,7 @@ A project brain is a small folder of notes that sits next to a project's documen
 
 The brain works because of five habits. Every mode below exists to keep them true.
 
-1. **Every source has a short ID, and every fact cites it.** Write `[IN-04 §1.7]`, not "the RFP says". A fact without a source does not go in.
+1. **Every source has a short ID, and every fact in the brain cites it.** Write `[IN-04 §1.7]`, not "the RFP says". A fact without a source does not go in. This holds for the brain's notes. A copy for a client is selective about citations (see step 6 of **publish**).
 2. **A document index with file sizes.** A different size means a new version, so the index is how a refresh finds what changed.
 3. **A decision is only a decision when a named person took it on a known date.** Anything else is "proposed" or "open".
 4. **When two sources disagree, keep both and list the pair.** Never pick one silently. A working position is allowed, labelled as a proposal.
@@ -94,7 +94,10 @@ A note in the brain is the master. A Confluence page or a file for other people 
 
 4. Remove `[[wikilinks]]` (keep the visible words) and `![[embeds]]` (put in the content itself, or drop it).
 5. Remove local and vault paths, links to `.md` files, and the brain's file names (`00_*.md`, `CLAUDE.md`, `notes/...`).
-6. Rewrite citations. Look up each ID in the "Sources for readers" table in the brain's `CLAUDE.md`. If the reader has the source, write it in a form they can follow: `[IN-04 §1.7]` becomes "RFP, section 1.7". If the reader does not have it, or the ID is not in the table, drop the citation and keep the fact only if it still stands without it. When unsure, ask.
+6. Rewrite citations. Look up each ID in the "Sources for readers" table in the brain's `CLAUDE.md`. If the reader does not have the source, or the ID is not in the table, drop the citation and keep the fact only if it still stands without it. If the reader has the source, the audience decides:
+   - A copy for the team (an internal page, a shared note) keeps the citation in a form the reader can follow: `[IN-04 §1.7]` becomes "RFP, section 1.7".
+   - A copy for a client (a proposal, a report) does not cite the client's own documents back to them. Drop the citation and state what we do. Keep a client document only when it sets a commitment, such as the basis for acceptance, and then give its name and version, not the section. Use at most one pointer to another section per paragraph, at the end of the paragraph.
+   When unsure, ask.
 7. Leave out "Superseded" sections, "proposed" and "open" working markers, conflict numbers, and notes meant only for the author. A proposal that goes to the reader is written as what it is: "we propose".
 
 **Check before it leaves:**
@@ -106,7 +109,7 @@ A note in the brain is the master. A Confluence page or a file for other people 
    bash scripts/standalone-check.sh --patterns patterns.txt page.md   # plus the project's own patterns
    ```
 
-   The script exits 1 when it finds a hit and prints each one with its place. A useful patterns file holds the brain's ID group prefixes, for example `\[IN-` and `\[WD-`, and internal names. Fix every hit and run it again. Do not publish while it fails, unless the user accepts each remaining hit by name.
+   The script exits 1 when it finds a hit and prints each one with its place. A useful patterns file holds the brain's ID group prefixes, for example `\[IN-` and `\[WD-`, and internal names. For a client copy, also add a line such as `section [0-9]`. It finds section references to the client's own documents that step 6 should have dropped. A hit can be a commitment document that rightly keeps its name, so check each one. Fix every hit and run it again. Do not publish while it fails, unless the user accepts each remaining hit by name.
 9. For Confluence, the publish sends content out of the machine. Also check the content for client material, personal data and credentials. If you find any, stop, say what and where, and propose a redacted version. Ask before the first publish of each page.
 
 **Write and record:**

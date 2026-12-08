@@ -47,7 +47,8 @@ The facts come from the user, the long version or the project's documents. Do no
 
 The readers are often not native English speakers. They read on a laptop between meetings.
 
-- One idea per sentence. Split a sentence instead of joining it with "and", a dash or a colon.
+- Keep sentences short, with at most two ideas each. Do not glue sentences together with a dash or a colon.
+- Connect the sentences in a paragraph with linking words such as "because", "so" and "but". A paragraph should not read like a row of separate statements.
 - Put the main fact first, then the explanation.
 - Write complete sentences with a verb. A table cell may be a short phrase, such as "Yes" or "About $370".
 - Explain a technical term in brackets the first time: "idempotent (processing the same message twice gives the same result)".
