@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: advice-note-one-pager
+tags: [trigger, report-house-style]
+description: >
+  A short advice note from the findings, in the look of the team's reports. The skill is not named, and "report" is in the prompt, so story-report is the near miss.
+context:
+  scaffold_script: scaffold.sh

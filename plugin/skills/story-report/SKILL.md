@@ -1,6 +1,6 @@
 ---
 name: story-report
-description: Build and maintain a story-based report web application for a project — a think-phase report, a presales proposal, a discovery or architecture report — told as chapters with a client question, a key message and a bridge, plus interactive draw.io diagrams, Mermaid sequence diagrams, a definitions page and an in-page review comment loop, shipped as a static zip. Use it whenever the user wants to turn project findings into a client-facing report site or app, start a new report from the template, plan the chapters of such a report, write or rewrite a chapter, add a diagram or a definition to it, review its layout or its language, fix the review comments left in the page ("fix the open comments", "work through my comments"), or build it for publishing. Reach for it as soon as the working folder holds src/content/story.ts or report.config.json, even when the user never says "story report". Not for a slide deck, a Word document or a one-page static HTML file.
+description: Build and maintain a story-based report web application for a project — a think-phase report, a presales proposal, a discovery or architecture report — told as chapters with a client question, a key message and a bridge, plus interactive draw.io diagrams, Mermaid sequence diagrams, a definitions page and an in-page review comment loop, shipped as a static zip. Use it whenever the user wants to turn project findings into a client-facing report site or app, start a new report from the template, plan the chapters of such a report, write or rewrite a chapter, add a diagram or a definition to it, review its layout or its language, fix the review comments left in the page ("fix the open comments", "work through my comments"), or build it for publishing. Reach for it as soon as the working folder holds src/content/story.ts, even when the user never says "story report". Not for a slide deck, a Word document or a one-page static HTML file.
 ---
 
 # Story report
@@ -10,6 +10,8 @@ This skill builds a report as a small web application. The report tells one stor
 The skill has one workflow. It runs from the project rules, through the information architecture and the content, to a comment loop with the reviewer and a final language review. Each step below says which reference file to read. Read a reference when its step starts, not before.
 
 The starter template is in `assets/template/`. The scripts in `scripts/` do the fixed work: `new-report.mjs` copies the template, `layout-shots.mjs` takes the layout screenshots, and `check-language.mjs` runs the mechanical part of the language review. The briefs for the subagents are in `agents/`.
+
+The story report is built on the house style of the `report-house-style` skill, which ships in the same plugin. That skill owns the theme, the fonts, the shared content blocks, the writing rules and the two check scripts. Smaller deliverables of the same project (a one-pager, a status update, a small app) use the same house style, so they look like the report. `new-report.mjs` lays this skill's template over the house-style base, and the two scripts here forward to the house-style versions. When this file names a reference of the house style, find it in the folder `report-house-style/` next to this skill's folder.
 
 ## Where you are
 
@@ -49,7 +51,7 @@ The data model never requires the thread. Read `references/story-model.md` for t
 For a new report:
 
 1. Run `node <skill>/scripts/new-report.mjs <folder>`. Then run `npm install`, and `npx playwright install chromium` once per computer.
-2. Apply the brand. Read `references/branding.md`. In short: all colours and both fonts go into `src/styles/theme.css`, and the logo goes into `src/assets/brand/`. When the `ae-brand-guidelines:ae-brand-core` skill is installed and the report is an AE report, load that skill and take the values from it.
+2. Apply the brand. Read `references/branding.md` of the house style. In short: all colours and both fonts go into `src/styles/theme.css`, and the logo goes into `src/assets/brand/`. When the `ae-brand-guidelines:ae-brand-core` skill is installed and the report is an AE report, load that skill and take the values from it.
 3. Fill `src/content/report.ts`: the client, the report kind, the title and the lead text of the cover.
 4. Decide the cover animation with the user. The template has a generic scene. The scene can also be redrawn for the project. Read `references/cover-story.md`.
 
@@ -71,7 +73,7 @@ When the session cannot start subagents, do the step yourself, follow the same b
 
 ## Step 5. Content, one chapter at a time
 
-One subagent writes one chapter. Give it `agents/chapter-writer.md` as its brief, the chapter id, the sources of the chapter, and the project settings. Read `references/content-blocks.md` yourself, so you can check the result.
+One subagent writes one chapter. Give it `agents/chapter-writer.md` as its brief, the chapter id, the sources of the chapter, and the project settings. Read `references/content-blocks.md` of the house style and `references/content-blocks.md` of this skill yourself, so you can check the result.
 
 - Run chapters in parallel where they do not depend on each other. Two subagents never edit the same file. A chapter's text is in its own file, so this holds by itself, unless two chapters share a custom component or a definition.
 - Pick the model per chapter. A narrative or decision chapter needs the strongest model, because it carries the argument. A chapter that turns a source table into a block table needs less.
@@ -118,10 +120,10 @@ Comments on the published report are an optional later phase. They need a data s
 ## Rules that hold in every step
 
 - **The documentation holds the detail. The report holds the summary and the decision.** The documentation never links to the report, because the report is a snapshot and the documentation lives on.
-- **Write plain sentences, one idea per sentence**, in the language variant of the project. Avoid the banned words of the project.
+- **Write plain sentences, one idea per sentence**, in the language variant of the project. Avoid the banned words of the project. `references/writing.md` of the house style holds the writing rules that every deliverable shares.
 - **Never change a drawing of the user without asking.** A draw.io file is the user's work, and a change in it is hard to spot. Ask, or change only the texts the report keeps itself.
 - **The report is the only deliverable the client sees.** The client-facing text never refers to anything outside the report: no "according to the source", no Confluence or wiki pages, no notes, no drawings, no interviews, no outside links. The sources belong in the working view. The user names any exception, and it goes into `project.allowedReferences`. See `references/sources.md`.
 - **No traces of how the team decided.** Write no "this was decided on", "as agreed", "this choice was confirmed". Such a line records an internal choice the client did not see. Write the decision as a fact of the proposal, with its real reason. See `references/sources.md`.
 - **External apps are linked, not embedded**, once the user allows the reference. A clickable prototype, for example, gets a link block.
-- **A layout fix goes into the shared block**, not into one chapter.
+- **A layout fix goes into the shared block**, not into one chapter. When the shared block comes from the house style, the fix belongs in `report-house-style/assets/base/` as well. Tell the user.
 - **Diagram icons are per project.** They go into `src/assets/diagram-icons/`. The template ships none.

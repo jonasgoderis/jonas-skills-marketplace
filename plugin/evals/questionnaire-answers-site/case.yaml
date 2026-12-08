@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: questionnaire-answers-site
+tags: [trigger, report-house-style]
+description: >
+  A small multi-view site: an overview with numbers and key messages, then a filterable list of questions and answers. Neither the skill nor the house style is named.
+context:
+  scaffold_script: scaffold.sh

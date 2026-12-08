@@ -1,0 +1,14 @@
+/*
+ * The rules that only a single page needs. The house style (src/index.css and src/styles/theme.css) imports this file.
+ *
+ * A one-pager is often printed or saved as a PDF. On paper the top bar and the list "On this page" are no use,
+ * and a block that breaks over two sheets is hard to read.
+ */
+@media print {
+  @page { margin: 16mm 14mm; }
+  [data-print="hide"] { display: none !important; }
+  body { background: white; }
+  section, figure, table, blockquote, [data-print="keep"] { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { text-decoration: none; }
+}

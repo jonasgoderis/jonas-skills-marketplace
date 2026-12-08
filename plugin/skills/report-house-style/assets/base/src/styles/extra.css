@@ -1,0 +1,5 @@
+/*
+ * Extra rules for one kind of deliverable. The base of the house style leaves this file empty.
+ * A layer on top, such as the story-report template, replaces it with its own rules.
+ * Use theme tokens (var(--primary), var(--border) …) here, never a colour value.
+ */

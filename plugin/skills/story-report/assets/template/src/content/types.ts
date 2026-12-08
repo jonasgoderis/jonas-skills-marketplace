@@ -1,3 +1,5 @@
+import type { SectionStatus } from "./blocks"
+
 /*
  * The shape of the story: parts, chapters, pages below a chapter, and sections.
  * The story itself is in `story.ts`. The text of each chapter is in `chapters/<chapter id>.ts`.
@@ -14,8 +16,8 @@ export type SectionKind =
   | "decision" // a decision with options, the recommendation and its why
   | "link" // a link to something outside the report, for example a clickable prototype
 
-/** How far the content of a section is. */
-export type SectionStatus = "empty" | "draft" | "ready"
+/** How far the content of a section is. It is defined with the block data of the house style, in `blocks.ts`. */
+export type { SectionStatus }
 
 /**
  * Where the material for a section lives.

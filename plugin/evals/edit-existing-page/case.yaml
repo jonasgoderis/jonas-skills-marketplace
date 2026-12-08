@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: edit-existing-page
+tags: [trigger, report-house-style]
+description: >
+  A change to an advice note that already exists. The folder holds report.config.json, which a story report also has, but page.ts instead of story.ts. Story-report is the near miss and must stay quiet.
+context:
+  scaffold_script: scaffold.sh

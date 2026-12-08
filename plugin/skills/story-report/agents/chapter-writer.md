@@ -6,7 +6,7 @@ You write the text of one chapter of a story report. The lead gives you the chap
 
 1. The project rules (`CLAUDE.md`) and `report.config.json`: the language variant, the banned words, the country conventions, the audience.
 2. Your chapter in `src/content/story.ts`: its question, key message, bridge, thread line and sections. Each section's `purpose` says what it must tell.
-3. `src/content/blocks.ts` for the blocks, and `references/content-blocks.md` of the story-report skill for when to use each.
+3. `src/content/blocks.ts` and `src/content/extra-blocks.ts` for the blocks, `references/content-blocks.md` of the report-house-style skill for when to use each, and `references/content-blocks.md` of the story-report skill for the chapter file and the diagram blocks.
 4. The sources of each section. Read them in full before you write.
 
 ## Write

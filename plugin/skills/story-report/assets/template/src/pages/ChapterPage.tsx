@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react"
-import { ArrowLeft, Package, Quote } from "lucide-react"
+import { ArrowLeft, Package } from "lucide-react"
 import { ChapterFooter, SubPageFooter } from "@/components/ChapterFooter"
 import { PageList, type PageListEntry } from "@/components/content/page-list"
+import { Eyebrow, KeyMessage, PageLead, PageTitle } from "@/components/frame"
 import { TermScope, withTerms } from "@/components/content/terms"
 import { SectionBlock } from "@/components/SectionBlock"
 import { report } from "@/content/report"
@@ -104,11 +105,9 @@ export function ChapterPage({
               <ArrowLeft className="size-4" aria-hidden /> {chapter.number}. {chapter.navTitle}
             </a>
           )}
-          <p className="text-brand-strong mb-3 text-sm font-semibold tracking-wide uppercase">
-            {subPage ? `${chapter.navTitle} · ${chapter.pagesLabel ?? "Page"}` : `${part?.title} · Chapter ${chapter.number}`}
-          </p>
-          <h1 {...markFixed("page-title")} className="mb-5 text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">{subPage ? subPage.title : chapter.title}</h1>
-          <p {...markFixed("page-question")} className="text-muted-foreground max-w-[46rem] text-xl leading-snug lg:text-2xl">{subPage ? subPage.question : chapter.question}</p>
+          <Eyebrow>{subPage ? `${chapter.navTitle} · ${chapter.pagesLabel ?? "Page"}` : `${part?.title} · Chapter ${chapter.number}`}</Eyebrow>
+          <PageTitle {...markFixed("page-title")}>{subPage ? subPage.title : chapter.title}</PageTitle>
+          <PageLead {...markFixed("page-question")}>{subPage ? subPage.question : chapter.question}</PageLead>
           {workingView.on && !subPage && (
             <p {...IGNORE} className="text-muted-foreground mt-5 text-sm">Most relevant for: {chapter.audience.join(", ")}</p>
           )}
@@ -117,16 +116,9 @@ export function ChapterPage({
         {(showKeyMessage || thread) && (
           <div className={`mb-16 grid gap-5 lg:mb-24 ${showKeyMessage && thread ? "md:grid-cols-2" : ""}`}>
             {showKeyMessage && (
-              <div {...markFixed("key-message")} className="bg-foreground text-background rounded-xl p-6 sm:p-8">
-                <p className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase opacity-80">
-                  <Quote className="size-4" aria-hidden /> Key message
-                </p>
-                {keyMessage ? (
-                  <p className="font-serif text-xl leading-snug lg:text-2xl">{keyMessage}</p>
-                ) : (
-                  <p className="leading-relaxed opacity-70">The one sentence the reader must remember from this chapter. We write it when the content is in place.</p>
-                )}
-              </div>
+              <KeyMessage {...markFixed("key-message")} placeholder="The one sentence the reader must remember from this chapter. We write it when the content is in place.">
+                {keyMessage}
+              </KeyMessage>
             )}
             {thread && (
               <div {...markFixed("thread")} className="bg-secondary rounded-xl p-6 sm:p-8">

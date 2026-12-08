@@ -1,4 +1,7 @@
-import type { SectionStatus } from "./types"
+import type { ExtraBlock } from "./extra-blocks"
+
+/** How far the text of a section is: no text yet, written but unchecked, or agreed with the user. */
+export type SectionStatus = "empty" | "draft" | "ready"
 
 /*
  * The content of a section, as data.
@@ -73,12 +76,10 @@ export type Block =
   | { block: "working-note"; title: string; body: ProseItem[] }
   /** A sub-heading with the blocks that belong to it. It is listed under its section in "On this page". */
   | { block: "group"; title: string; listTitle?: string; blocks: Block[] }
-  /** An interactive diagram from draw.io, by the name of its tab. Run "npm run sync:flows" first. */
-  | { block: "diagram"; tab: string; options?: Record<string, unknown> }
-  /** A Mermaid sequence diagram. Keep the lines short and break them with <br/>. */
-  | { block: "sequence"; title: string; intro?: string; text: string }
   /** A component of this project in `src/content/custom/`, for code that the shared blocks cannot express. */
   | { block: "custom"; component: string; props?: Record<string, unknown> }
+  /** The blocks of a layer on top of the house style, for example the diagrams of a story report. See `extra-blocks.ts`. */
+  | ExtraBlock
 
 /** The content of one section. */
 export interface SectionText {

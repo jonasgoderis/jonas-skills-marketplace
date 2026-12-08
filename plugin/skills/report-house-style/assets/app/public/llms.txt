@@ -1,0 +1,10 @@
+# [Title] – [Kind]
+
+This app is the [kind] that [team] made for [client], dated [date].
+
+The overview gives the key message, the key figures and the key messages.
+The views are:
+
+- [View title]: [what the reader finds there, for example "every question we asked, with the answer we received"]
+
+Status: [final, or what is still a draft]
