@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: steering-status-update
+tags: [trigger, report-house-style]
+description: >
+  A status update for a steering committee as a page, not a deck and not a chaptered report.
+context:
+  scaffold_script: scaffold.sh

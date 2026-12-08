@@ -1,0 +1,9 @@
+{
+  "project": {
+    "language": "British English",
+    "bannedWords": [],
+    "countryConventions": "[Countries whose conventions the examples follow: dates, money, units]",
+    "audience": ["[Role of a reader]"],
+    "allowedReferences": []
+  }
+}

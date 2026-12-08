@@ -13,7 +13,7 @@ cd dist && zip -r ../report.zip . && cd ..
 
 ## Rules the template already follows
 
-Keep them when you change the application.
+The house style sets the rules for every static deliverable: hash routing, relative paths, no CDN, no cookies, and browser storage only with a fallback. `references/publishing.md` of the report-house-style skill lists them. Keep them when you change the application. In short:
 
 - **Hash routing.** The address of a page lives after `#`, so no server set-up is needed.
 - **Relative paths.** `base: "./"` in `vite.config.ts`, because a host may serve the report from a sub-path.

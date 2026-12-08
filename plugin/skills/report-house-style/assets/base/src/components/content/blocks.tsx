@@ -1,11 +1,9 @@
 import { Fragment, type ReactNode } from "react"
-import { FlowDiagram } from "@/components/flow"
-import { SequenceDiagram } from "@/components/sequence"
 import type { Block, CardData, ProseItem, Text } from "@/content/blocks"
 import { custom } from "@/content/custom"
-import { describe, flowByName } from "@/content/flows"
 import { IGNORE } from "@/comments/marks"
 import { useWorkingView } from "@/lib/working-view"
+import { ExtraBlockView } from "./extra-blocks"
 import {
   Callout,
   Card,
@@ -21,13 +19,13 @@ import {
   QuoteCard,
   QuoteRow,
   Stack,
-  Wide,
   WorkingNote,
 } from "./index"
 
 /*
  * The renderer: it turns the blocks of a section (see `src/content/blocks.ts`) into the shared components.
  * A new kind of block needs a type in `blocks.ts`, a shared component in `index.tsx`, and one case here.
+ * A block that only one kind of deliverable needs goes into `extra-blocks.ts` and `extra-blocks.tsx` instead, so the base stays small.
  */
 
 /* ---------- Inline markup ---------- */
@@ -183,23 +181,14 @@ function BlockView({ block }: { block: Block }): ReactNode {
           </Stack>
         </Group>
       )
-    case "diagram":
-      return (
-        <Wide>
-          <FlowDiagram flow={flowByName(block.tab)} describe={describe} {...block.options} />
-        </Wide>
-      )
-    case "sequence":
-      return (
-        <Wide>
-          <SequenceDiagram title={block.title} intro={block.intro} text={block.text} />
-        </Wide>
-      )
     case "custom": {
       const Component = custom[block.component]
       if (!Component) return <MissingComponent name={block.component} />
       return <Component {...block.props} />
     }
+    default:
+      // A block of a layer on top of the house style, for example a diagram in a story report.
+      return <ExtraBlockView block={block} />
   }
 }
 

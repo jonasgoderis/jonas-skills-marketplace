@@ -64,6 +64,10 @@ deck-from-findings          report-project
 word-doc-findings           report-project
 drawio-add-cache            report-project
 one-page-pain-points        report-project
+advice-note-one-pager       report-project
+questionnaire-answers-site  report-project
+steering-status-update      report-project
+edit-existing-page          report-project   existing-page
 brain-start-new             brain-project
 brain-new-version           brain-project    existing-brain
 brain-record-decision       brain-project    existing-brain

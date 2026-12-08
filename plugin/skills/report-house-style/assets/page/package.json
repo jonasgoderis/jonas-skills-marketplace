@@ -1,0 +1,6 @@
+{
+  "name": "page",
+  "devDependencies": {
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}

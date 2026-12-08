@@ -12,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { sectionText, statusOf } from "@/content/chapters"
 import { Blocks } from "@/components/content/blocks"
+import { SectionHeading } from "@/components/frame"
 import type { Section, SectionKind, SectionStatus, Source } from "@/content/types"
 import { CommentScopeProvider, IGNORE, markFixed, markSection } from "@/comments/marks"
 import { TermScope } from "@/components/content/terms"
@@ -61,19 +62,18 @@ export function SectionBlock({ chapterId, pageId, section, index }: { chapterId:
   return (
     <section id={section.id} {...markSection(section.id)} className="scroll-mt-24">
       {/* The number stands above the title, so a long title keeps a clean left edge. */}
-      <div className="mb-6 lg:mb-8">
-        <p className="text-brand-strong mb-2 flex items-center gap-3 text-sm font-semibold tracking-wide tabular-nums">
-          {String(index + 1).padStart(2, "0")}
-          {workingView.on && (
+      <SectionHeading
+        index={index}
+        title={section.title}
+        titleProps={markFixed("section-title")}
+        extra={
+          workingView.on && (
             <span {...IGNORE} className="contents">
               <StatusBadge status={status} />
             </span>
-          )}
-        </p>
-        <h2 {...markFixed("section-title")} className="text-3xl leading-tight font-bold lg:text-4xl">
-          {section.title}
-        </h2>
-      </div>
+          )
+        }
+      />
 
       {real ? (
         // The scope tells everything inside the section where it is, for the comment marks.

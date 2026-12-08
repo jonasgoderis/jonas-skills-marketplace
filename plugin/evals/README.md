@@ -12,6 +12,7 @@ should not) or `behaviour` (once it fires, does it do the job right).
 | `story-report` | 8 | 0 |
 | `project-brain` | 11 | 0 |
 | `short-adr` | 5 | 1 |
+| `report-house-style` | 4 | 0 |
 
 ```sh
 scripts/eval.sh                     # everything
@@ -277,6 +278,11 @@ deck (`deck-from-findings`), a Word document (`word-doc-findings`), a draw.io
 edit that belongs to `drawio-conventions` (`drawio-add-cache`) and a single
 static HTML page (`one-page-pain-points`).
 
+Since report-house-style exists, the positives and the deck and Word near
+misses also carry `house-style-not-fired.md`, so a story prompt cannot be taken
+by the smaller sibling skill. `one-page-pain-points` carries no such grader,
+because a single static page is exactly what report-house-style makes.
+
 There are no behavioural cases yet. The first behaviour round ran in the
 skill-creator loop instead, outside this suite; its results are in
 `docs/plans/2026-11-30-story-report-skill.md`.
@@ -339,3 +345,45 @@ in place with the seven sections, the change history, the assumptions and the
 unused NFRs are gone, and the Links section points to the archived version.
 
 No run has been recorded yet.
+
+## report-house-style
+
+The cases run in the story-report fixture (`fixtures/report-project.sh`), because
+the two skills compete for the same prompts: findings after a discovery that
+must become something the client reads.
+
+The trigger positives are a one-page advice note "in the same look as our
+reports" (`advice-note-one-pager`), a small site with an overview and a
+filterable list of questions and answers (`questionnaire-answers-site`), and a
+one-page status update for a steering committee (`steering-status-update`).
+Each one also checks that story-report does not fire. The near misses are the
+story-report cases, which check that report-house-style does not fire.
+
+A fourth positive, `edit-existing-page`, asks for a change to an advice note
+that already exists (the snippet `fixtures/snippets/existing-page.sh`). Its folder
+holds a `report.config.json`, just like a story report, but `page.ts` instead of
+`story.ts`. The case checks that story-report stays quiet there, because its
+description triggers on `story.ts` only.
+
+There are no behavioural cases yet. The templates were checked by building a
+page, an app and a story report from them; see
+`docs/plans/2026-12-07-report-house-style.md`.
+
+First run, the models pinned in `scripts/eval.sh`, recorded 2026-12-07:
+
+| Selection | Result | Cost |
+| --- | --- | --- |
+| `report-house-style`, 1 run | 3/3 at 1.00 | $0.77, 41s |
+| `story-report` with the new graders, 1 run | 8/8 at 1.00 | $1.56, ~2 min |
+
+After story-report's trigger was narrowed to `story.ts` and `edit-existing-page`
+was added, recorded 2026-12-08:
+
+| Selection | Result | Cost |
+| --- | --- | --- |
+| `report-house-style`, 3 runs | 4/4 at 1.00, 12/12 runs | $2.58, 132s |
+| `story-report`, 3 runs | 8/8 at 1.00, 24/24 runs | $4.71, 304s |
+
+Two positives end on the eight-turn cap after the skill has fired. That is
+expected: the graders only ask which skill was called.
+
