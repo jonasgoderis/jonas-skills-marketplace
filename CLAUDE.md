@@ -78,6 +78,11 @@ The parts of that guidance which bear on every change here:
   `plugin/.claude-plugin/plugin.json`. Run `/release-version`, which bumps both,
   writes `CHANGELOG.md` and opens the release PR. Tag after the merge.
 - Plans and design docs go in `docs/plans/`, dated `YYYY-MM-DD-`.
+- `plugin/skills/project-brain/assets/vault-rules.md` is a copy. Its master is
+  `obsidian/CLAUDE.md` in the author's dotfiles repo (`~/jonas-dotfiles`). Before
+  a release, ask the user whether the vault rules changed since the last release.
+  If they did, copy the master over the asset and include it in the release. Do
+  not edit the asset by hand, because the next copy would overwrite the edit.
 
 ## Publishing
 

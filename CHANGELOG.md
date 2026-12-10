@@ -1,6 +1,17 @@
 # Changelog
 
 
+## [1.25.0] - 2026-12-10
+
+### Added
+
+- **project-brain**: a project can connect the user's own brain and a brain shared with a team at the same time. The skill runs its modes only on the user's own brain, reads the shared brain for context, cites it with a prefix, and proposes what should go to the shared brain instead of writing it there. The file names no longer decide whose brain a folder is, because a shared brain may use the same ones.
+- **project-brain**: a brain inside an Obsidian vault gets a copy of the vault rules as `00_VAULT_RULES.md`. A session that sees only the project folder cannot reach the vault root, so before this it worked without them. A refresh replaces the copy when the skill carries a newer version.
+
+### Changed
+
+- **project-brain**: the project-instructions block that init prints now has a one-brain and a two-brain version, instead of the one-folder and two-folder versions. Both name the brain folder and a work folder for generated files. Init asks which folders are connected and prints the matching block.
+
 ## [1.24.1] - 2026-12-10
 
 ### Changed
