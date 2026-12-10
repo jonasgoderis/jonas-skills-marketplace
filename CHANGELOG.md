@@ -1,6 +1,16 @@
 # Changelog
 
 
+## [1.24.0] - 2026-12-10
+
+### Added
+
+- **project-brain**: init offers a short `CLAUDE.md` in the source folder that points to the brain. Without it, a session started in the source folder does not see the brain, and the skill does not fire. Init asks before it writes there, because source folders are read-only by default.
+
+### Fixed
+
+- **project-brain**: init now asks where the brain folder goes, and suggests the Obsidian vault folder when one of the connected folders is in a vault. Before, init never named a folder, so the brain could end up in the folder with the source documents.
+
 ## [1.23.0] - 2026-12-08
 
 ### Changed
