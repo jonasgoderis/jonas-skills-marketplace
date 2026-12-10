@@ -13,6 +13,8 @@ A personal project brain has six files and one folder, plus `00_PUBLISHED.md` on
 | `00_PUBLISHED.md` | The ledger: one row per copy of a note on Confluence or in a deliverable | When a note is published, and at every sync check |
 | `notes/` | One file per subject: scope, people and roles, architecture, plan, risks | When a source adds or changes a fact |
 
+The brain folder is often not the folder that holds the documents. A common setup is a project folder in an Obsidian vault for the brain, and a plain folder for the source documents. Everything in the table above goes in the brain folder. The source folder gets at most one file: a short `CLAUDE.md` that points to the brain (init, step 7), so a session started there finds it.
+
 ## Where a new thing goes
 
 | You have | Put it in |
