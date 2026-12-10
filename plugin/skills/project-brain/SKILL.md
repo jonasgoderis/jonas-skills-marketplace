@@ -26,6 +26,7 @@ The brain works because of five habits. Every mode below exists to keep them tru
   decisions.md             decided (who, when, source); proposed; Superseded
   open-questions.md        open questions; conflicts between sources
   00_PUBLISHED.md          ledger: which copy comes from which note (local only)
+  00_VAULT_RULES.md        copy of assets/vault-rules.md, only in a brain inside an Obsidian vault
   notes/                   one subject per file, every fact cited
 ```
 
@@ -33,18 +34,30 @@ The templates are in `assets/templates/`. `references/folder-layout.md` explains
 
 Before working in a brain, read its `CLAUDE.md` and `00_START_HERE.md`. The local `CLAUDE.md` wins where it differs from this skill: it may name other source folders, other ID groups or a stricter confidentiality rule.
 
+### The user's own brain and a shared brain
+
+A project can have two brains connected at once: the user's own brain, often a project folder in an Obsidian vault, and a brain shared with a team. The shared brain may use the same file names (`00_START_HERE.md`, `00_DOCUMENT_INDEX.md`), so the file names do not tell you whose brain it is. The project instructions do: they name the user's brain folder and call the other one shared. When they do not, ask.
+
+Run this skill's modes only on the user's own brain. A shared brain has its own keeper and its own rules in its `CLAUDE.md`, and a refresh or a changelog entry written by this skill would change files the team relies on. So in a shared brain, read and cite, and write only where its `CLAUDE.md` allows a contributor to write. In the user's own notes, cite the shared brain with a prefix, for example `[TEAM:IN-04 §1.7]`, because both brains may have an `IN-04` and they are different documents. Link to the shared brain's facts instead of copying them, so there is one master.
+
+Both brains are sources of context. When a question needs project context, look in the shared brain as well as in the user's own brain, starting from the start page and changelog that the shared brain's `CLAUDE.md` names. The flow back goes through the user. When a fact, decision or deliverable in the user's own brain matters for the team, propose to add it to the shared brain, in the place its `CLAUDE.md` allows. Write it there only after the user approves, because the team works from that context and the user answers for what they put in it.
+
+### The vault rules
+
+A session that sees only a project folder inside an Obsidian vault cannot read the vault's own rules at the vault root. So a brain inside a vault carries a copy, `00_VAULT_RULES.md`, made from `assets/vault-rules.md`. Read and follow it like the brain's `CLAUDE.md`. When it differs from `assets/vault-rules.md`, the skill has a newer version: replace the copy and mention it in the changelog. The copy is not the master, so do not edit it by hand.
+
 ## Modes
 
 Pick the mode from what the user asks. When it is unclear, ask in one line.
 
 ### init — start a brain
 
-1. Ask for what you cannot see: the project name, where the brain folder goes, where the source documents are, and the ID groups. The brain folder is not always the working directory. A session often has two folders connected, such as an Obsidian vault folder and a plain folder with the documents, and the brain belongs in the vault. So when one of the folders holds `.obsidian/` or sits inside a folder that does, offer that folder as the default. For the ID groups, offer one group per source folder, two or three capital letters (`IN` for input from the client, `WD` for working documents, `EX` for examples).
-2. Create the brain files from `assets/templates/` in the brain folder, including `CLAUDE.md`. Two templates are not brain files: `project-instructions.md` (step 6) and `source-folder-pointer.md` (step 7). Write nothing else into a source folder, because the user treats those as read-only. Fill in the placeholders. Leave no `<placeholder>` behind; write "unknown" where you do not know.
+1. Ask for what you cannot see: the project name, where the brain folder goes, where the source documents are, and the ID groups. The brain folder is not always the working directory. A session often has two folders connected, such as an Obsidian vault folder and a plain folder with the documents, and the brain belongs in the vault. So when one of the folders holds `.obsidian/` or sits inside a folder that does, offer that folder as the default. For the ID groups, offer one group per source folder, two or three capital letters (`IN` for input from the client, `WD` for working documents, `EX` for examples). Also ask which other folders are connected: a work folder for generated files, and a brain shared with a team. The answer picks the project-instructions block in step 6.
+2. Create the brain files from `assets/templates/` in the brain folder, including `CLAUDE.md`. Two templates are not brain files: `project-instructions.md` (step 6) and `source-folder-pointer.md` (step 7). Write nothing else into a source folder, because the user treats those as read-only. Fill in the placeholders. Leave no `<placeholder>` behind; write "unknown" where you do not know. When the brain folder is inside an Obsidian vault, also copy `assets/vault-rules.md` to `00_VAULT_RULES.md` in the brain folder (see **The vault rules**).
 3. Build the first index: list the source folders with file sizes (`scripts/index-diff.sh` on an empty index prints every file as NEW with its size). Give each document the next free ID in its group. Mark every row "not read".
 4. Ask which documents to read first, or read the main ones if the user said so. Use **add source** for each.
 5. Write the first changelog entry ("brain created") and the first status block.
-6. Print the project-instructions block from `assets/templates/project-instructions.md`, filled in, so the user can paste it into a Claude project or a Cowork project. Pick the two-folder version when the brain and the source documents are separate connected folders, and the one-folder version otherwise. Print only that one block, so the user can copy it as it is. Say that without it a cloud session may not find the brain, because it does not always load `CLAUDE.md` by itself.
+6. Print the project-instructions block from `assets/templates/project-instructions.md`, filled in, so the user can paste it into a Claude project or a Cowork project. Pick the two-brain version when a shared brain is connected, and the one-brain version otherwise. Print only that one block, so the user can copy it as it is. Say that without it a cloud session may not find the brain, because it does not always load `CLAUDE.md` by itself.
 7. When the source documents sit in a folder outside the brain folder, offer a pointer file there. Claude Code only loads the `CLAUDE.md` of the folder a session starts in and of the folders above it. So a session started in the source folder does not see the brain, and this skill does not fire. Ask before you write, because the source folder is read-only by default. Fill in `assets/templates/source-folder-pointer.md` with the absolute path of the brain folder. A written path works better than an `@` import of the brain's `CLAUDE.md`, because the imported text says "this folder" and would seem to mean the source folder. If the source folder already has a `CLAUDE.md`, add the lines to it instead of replacing it. If the source folder is shared, for example synced to a client SharePoint or kept in a git repo, say that the pointer shows the user's local folder layout to everyone who opens it.
 
 ### add source — read a document into the brain
@@ -70,7 +83,8 @@ Pick the mode from what the user asks. When it is unclear, ask in one line.
 4. For each MISSING file: do not remove the row. Add "missing since <date>" to its description and mention it in the changelog. A person decides whether it was moved, renamed or withdrawn.
 5. If the user named other inputs (a chat, meeting notes), read those too. Keep facts, decisions and questions. Leave out small talk and remarks about people.
 6. If `00_PUBLISHED.md` exists, run the sync check (see **Checking the copies**). If it shows edited copies or open comments, offer **reconcile**.
-7. Write one changelog entry and update the status block if a deadline, the scope or an answer changed (see `references/changelog-and-status.md`). List every copy that is not "in line", and every copy with open comments, under "Needs a person".
+7. If `00_VAULT_RULES.md` exists, compare it with `assets/vault-rules.md` (`cmp -s`). When they differ, replace the copy (see **The vault rules**).
+8. Write one changelog entry and update the status block if a deadline, the scope or an answer changed (see `references/changelog-and-status.md`). List every copy that is not "in line", and every copy with open comments, under "Needs a person".
 
 ### close session — end a working session
 
