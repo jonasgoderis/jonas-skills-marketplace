@@ -39,12 +39,13 @@ Pick the mode from what the user asks. When it is unclear, ask in one line.
 
 ### init — start a brain
 
-1. Ask for what you cannot see: the project name, where the source documents are, and the ID groups. Offer defaults: one group per source folder, two or three capital letters (`IN` for input from the client, `WD` for working documents, `EX` for examples).
-2. Create the files from `assets/templates/`. Fill in the placeholders. Leave no `<placeholder>` behind; write "unknown" where you do not know.
+1. Ask for what you cannot see: the project name, where the brain folder goes, where the source documents are, and the ID groups. The brain folder is not always the working directory. A session often has two folders connected, such as an Obsidian vault folder and a plain folder with the documents, and the brain belongs in the vault. So when one of the folders holds `.obsidian/` or sits inside a folder that does, offer that folder as the default. For the ID groups, offer one group per source folder, two or three capital letters (`IN` for input from the client, `WD` for working documents, `EX` for examples).
+2. Create the brain files from `assets/templates/` in the brain folder, including `CLAUDE.md`. Two templates are not brain files: `project-instructions.md` (step 6) and `source-folder-pointer.md` (step 7). Write nothing else into a source folder, because the user treats those as read-only. Fill in the placeholders. Leave no `<placeholder>` behind; write "unknown" where you do not know.
 3. Build the first index: list the source folders with file sizes (`scripts/index-diff.sh` on an empty index prints every file as NEW with its size). Give each document the next free ID in its group. Mark every row "not read".
 4. Ask which documents to read first, or read the main ones if the user said so. Use **add source** for each.
 5. Write the first changelog entry ("brain created") and the first status block.
 6. Print the project-instructions block from `assets/templates/project-instructions.md`, filled in, so the user can paste it into a Claude project or a Cowork project. Say that without it a cloud session may not find the brain, because it does not always load `CLAUDE.md` by itself.
+7. When the source documents sit in a folder outside the brain folder, offer a pointer file there. Claude Code only loads the `CLAUDE.md` of the folder a session starts in and of the folders above it. So a session started in the source folder does not see the brain, and this skill does not fire. Ask before you write, because the source folder is read-only by default. Fill in `assets/templates/source-folder-pointer.md` with the absolute path of the brain folder. A written path works better than an `@` import of the brain's `CLAUDE.md`, because the imported text says "this folder" and would seem to mean the source folder. If the source folder already has a `CLAUDE.md`, add the lines to it instead of replacing it. If the source folder is shared, for example synced to a client SharePoint or kept in a git repo, say that the pointer shows the user's local folder layout to everyone who opens it.
 
 ### add source — read a document into the brain
 
