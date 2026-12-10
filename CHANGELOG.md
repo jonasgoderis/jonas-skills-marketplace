@@ -1,6 +1,12 @@
 # Changelog
 
 
+## [1.24.1] - 2026-12-10
+
+### Changed
+
+- **project-brain**: the project-instructions block that init prints now has a two-folder version. When the brain and the source documents are separate connected folders, such as an Obsidian vault folder and a document folder, the block names both folders and their roles. Before, it assumed one connected folder, and the user had to rewrite it by hand.
+
 ## [1.24.0] - 2026-12-10
 
 ### Added
